@@ -99,6 +99,15 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
 .wrong li{border:1px solid var(--line);border-left:4px solid var(--merke-line);padding:8px 12px;border-radius:3px;background:var(--surface);font-size:.9rem}
 .wrong b{display:block}
 .mk{background:var(--merke-bg);border:1px solid var(--merke-line);color:var(--merke-fg);padding:10px 12px;border-radius:3px;font-size:.88rem;margin-top:12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1}
+.cs-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;padding:12px 14px;margin-bottom:10px;min-width:0}
+.cs-card h3{font-family:var(--font-head);font-size:1.05rem;margin:0 0 6px}
+.cs-card .tg{font-weight:400;font-size:.78rem;color:var(--muted);font-family:var(--font-body);margin-left:6px}
+.cs-card .sheet{margin-top:0}
+.cs-gh{font-family:var(--font-head);font-size:1.2rem;margin:20px 0 8px;color:var(--green)}
+.cs-gh small{font-family:var(--font-body);font-size:.8rem;color:var(--muted);font-weight:400;margin-left:6px}
+@media print{.top,.tabs,#csChips{display:none}.cs-card{break-inside:avoid}}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
 @media (max-width:480px){.cats div{grid-template-columns:70px 1fr auto}}
 </style>
@@ -111,6 +120,17 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
 </div></div>
 
 <main>
+  <div class="tabs" role="group" aria-label="Ansicht">
+    <button type="button" class="chip" id="tabQuiz" aria-pressed="true">Quiz</button>
+    <button type="button" class="chip" id="tabSheets" aria-pressed="false">Cheat-Sheets</button>
+  </div>
+  <section id="sheets" hidden>
+    <div class="panel">
+      <p class="label">Muskelgruppe</p>
+      <div class="row" id="csChips"></div>
+    </div>
+    <div id="csBody"></div>
+  </section>
   <section id="setup">
     <div class="panel">
       <div class="group">
@@ -144,7 +164,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       <button class="btn" id="go">Quiz starten</button>
       <span class="count" id="count"></span>
     </div>
-    <p class="count" id="ver" style="margin-top:14px">Version 3</p>
+    <p class="count" id="ver" style="margin-top:14px">Version 4</p>
   </section>
 
   <section id="play" hidden>
@@ -501,9 +521,52 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   });
   $('order').onchange=save;
 
+  /* Cheat-Sheets: pro Muskelgruppe alle Muskeln mit Ursprung, Ansatz, Funktion, Innervation */
+  var inSheets=false, lastView='setup', csGroup='';
+  try{csGroup=localStorage.getItem('muskelquiz-csgroup')||'';}catch(e){}
+  function renderSheets(){
+    var chips=$('csChips');chips.innerHTML='';
+    [{label:''}].concat(GROUPS).forEach(function(g){
+      var b=document.createElement('button');b.type='button';b.className='chip';
+      b.textContent=g.label||'Alle';
+      b.setAttribute('aria-pressed',csGroup===g.label);
+      b.onclick=function(){csGroup=g.label;try{localStorage.setItem('muskelquiz-csgroup',csGroup);}catch(e){}renderSheets();window.scrollTo({top:0});};
+      chips.appendChild(b);
+    });
+    var body=$('csBody'),html='';
+    GROUPS.forEach(function(g){
+      if(csGroup&&csGroup!==g.label)return;
+      var ms=M.filter(function(m){return m.gr.indexOf(g.label)>-1;});
+      if(!ms.length)return;
+      html+='<h2 class="cs-gh">'+esc(g.label)+'<small>'+ms.length+' Muskeln</small></h2>';
+      ms.forEach(function(m){
+        var bereich=m.g==='k'?'Knie':(m.g==='h'?'Hüfte':'Knie und Hüfte');
+        html+='<div class="cs-card"><h3>'+esc(m.n)+'<span class="tg">'+bereich+'</span></h3><dl class="sheet">'+
+          '<dt>Ursprung</dt><dd>'+esc(m.o[0])+'</dd><dt>Ansatz</dt><dd>'+esc(m.a[0])+'</dd>'+
+          '<dt>Funktion</dt><dd>'+esc(m.f[0])+'</dd><dt>Innervation</dt><dd>'+esc(m.i[0])+'</dd></dl></div>';
+      });
+    });
+    body.innerHTML=html;
+  }
+  function showTab(t){
+    var sheets=t==='sheets';
+    if(sheets&&!inSheets){lastView=view();}
+    inSheets=sheets;
+    $('tabQuiz').setAttribute('aria-pressed',!sheets);$('tabSheets').setAttribute('aria-pressed',sheets);
+    $('sheets').hidden=!sheets;
+    $('setup').hidden=sheets||lastView!=='setup';
+    $('play').hidden=sheets||lastView!=='play';
+    $('end').hidden=sheets||lastView!=='end';
+    if(sheets)renderSheets();
+    window.scrollTo({top:0});
+    try{localStorage.setItem('muskelquiz-tab',t);}catch(e){}
+  }
+  $('tabQuiz').onclick=function(){showTab('quiz');};
+  $('tabSheets').onclick=function(){showTab('sheets');};
+
   /* Fortschritt speichern und beim nächsten Start wiederherstellen (localStorage, pro Gerät) */
   var KEY='muskelquiz-state-v1', restoring=false;
-  function view(){return !$('play').hidden?'play':(!$('end').hidden?'end':'setup');}
+  function view(){if(inSheets)return lastView;return !$('play').hidden?'play':(!$('end').hidden?'end':'setup');}
   function save(){
     if(restoring)return;
     try{
@@ -552,6 +615,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   restore();
   renderSetup();
   save();
+  try{if(localStorage.getItem('muskelquiz-tab')==='sheets')showTab('sheets');}catch(e){}
 })();
 </script>
 
