@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f6b5c">
+<meta name="theme-color" content="#1B7FBF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Muskel-Quiz">
+<meta name="apple-mobile-web-app-title" content="Anatomie-Quiz">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Muskel-Quiz Hüfte und Knie</title>
+<title>Anatomie-Quiz Hüfte, Knie und Fuß</title>
 
 <style>@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-weight:700;font-display:swap;src:url(fonts/instrument-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Lora';font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Lora';font-weight:700;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format('woff2')}
-/* Layout: grüne Kopfleiste wie in den Cheat-Sheets, darunter eine schmale Spalte mit Einstellungen, Frage und Auswertung */
+/* Layout: blaue Kopfleiste, darunter eine schmale Spalte mit Einstellungen, Frage und Auswertung */
 :root{
-  --bg:#f3f7f6; --surface:#ffffff; --fg:#1b2225; --muted:#586467; --line:#d2dbda;
-  --green:#0f6b5c; --green-ink:#ffffff; --blue:#1e7fa6; --soft:#e8f1ef;
+  --bg:#f1f6fb; --surface:#ffffff; --fg:#14222e; --muted:#566878; --line:#d3e0ea;
+  --brand:#1B7FBF; --brand-ink:#ffffff; --brand-2:#1670a9; --brand-deep:#0f5584; --brand-text:#14649a; --focus:#1B7FBF; --soft:#e6f0f8;
+  --mark:#1f9d55;
   --good-bg:#e1f2e9; --good-fg:#0b5a3b; --good-line:#8fcdb0;
   --bad-bg:#fbe6e1; --bad-fg:#8d2b17; --bad-line:#e5a898;
   --merke-bg:#fbefe8; --merke-line:#b8562e; --merke-fg:#5c2a10;
@@ -23,14 +24,16 @@
   --font-head:'Lora',Georgia,serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1719; --surface:#162124; --fg:#e6eded; --muted:#9aa8a9; --line:#2b3b3e;
-  --green:#2f9c86; --green-ink:#ffffff; --blue:#5fb4d6; --soft:#1b2b2d;
+  --bg:#0d1620; --surface:#142130; --fg:#e4edf4; --muted:#9fb1bf; --line:#263a4c;
+  --brand:#1B7FBF; --brand-ink:#ffffff; --brand-2:#1670a9; --brand-deep:#155f94; --brand-text:#6fb8e8; --focus:#6fb8e8; --soft:#183044;
+  --mark:#46c279;
   --good-bg:#123a2d; --good-fg:#8fe0bd; --good-line:#2c7a5c;
   --bad-bg:#43211a; --bad-fg:#f2a893; --bad-line:#8a4a3a;
   --merke-bg:#2e211a; --merke-line:#d08052; --merke-fg:#f0cdb7; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1719; --surface:#162124; --fg:#e6eded; --muted:#9aa8a9; --line:#2b3b3e;
-  --green:#2f9c86; --green-ink:#ffffff; --blue:#5fb4d6; --soft:#1b2b2d;
+  --bg:#0d1620; --surface:#142130; --fg:#e4edf4; --muted:#9fb1bf; --line:#263a4c;
+  --brand:#1B7FBF; --brand-ink:#ffffff; --brand-2:#1670a9; --brand-deep:#155f94; --brand-text:#6fb8e8; --focus:#6fb8e8; --soft:#183044;
+  --mark:#46c279;
   --good-bg:#123a2d; --good-fg:#8fe0bd; --good-line:#2c7a5c;
   --bad-bg:#43211a; --bad-fg:#f2a893; --bad-line:#8a4a3a;
   --merke-bg:#2e211a; --merke-line:#d08052; --merke-fg:#f0cdb7; color-scheme:dark}
@@ -39,46 +42,47 @@
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
 .top{margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-right,0px)));
-  margin-top:calc(-1 * env(safe-area-inset-top,0px));background:var(--green);color:var(--green-ink);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));background:var(--brand);background-image:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);color:var(--brand-ink);box-shadow:0 2px 10px rgba(15,85,132,.18);
   padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px))}
 .top>div{max-width:720px;margin:0 auto}
 h1{font-family:var(--font-head);font-weight:700;font-size:clamp(1.35rem,4.5vw,1.75rem);margin:0;text-wrap:balance}
 .top p{margin:4px 0 0;font-size:.9rem;opacity:.92}
 main{max-width:720px;margin:0 auto;padding-top:20px;min-width:0}
-h2{font-family:var(--font-head);font-size:1.05rem;margin:0 0 10px;color:var(--green)}
+h2{font-family:var(--font-head);font-size:1.05rem;margin:0 0 10px;color:var(--brand-text)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px;min-width:0}
 .label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
+.row .brk{flex-basis:100%;height:10px;margin:0}
 .seg button,.chip{font:inherit;font-size:.92rem;font-weight:600;padding:8px 14px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
-.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .seg button small{font-weight:400;opacity:.8;margin-left:4px}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .group{margin-bottom:16px}
 .group:last-child{margin-bottom:0}
-details summary{cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0}
-.gh{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:14px 0 0}
+details summary{cursor:pointer;font-weight:600;color:var(--brand-text);padding:4px 0}
+.gh{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-text);margin:14px 0 0}
 .gh:first-child{margin-top:8px}
 .chip small{font-weight:400;opacity:.8;margin-left:4px}
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 16px;margin-top:8px}
 .mlist label{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:3px 0}
-.mlist input{margin-top:3px;accent-color:var(--green)}
+.mlist input{margin-top:3px;accent-color:var(--brand)}
 select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--fg);max-width:100%}
 .start{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.btn{font:inherit;font-weight:700;padding:11px 20px;border-radius:4px;border:1px solid var(--green);background:var(--green);color:var(--green-ink);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--green)}
+.btn{font:inherit;font-weight:700;padding:11px 20px;border-radius:4px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand-text)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .count{color:var(--muted);font-size:.9rem}
 .bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
 .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tag{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--soft);color:var(--green)}
-.tag.cat{background:var(--blue);color:#fff}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--soft);color:var(--brand-text)}
+.tag.cat{background:var(--brand-deep);color:#fff}
 .prompt{font-family:var(--font-head);font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.3;margin:0 0 16px;text-wrap:balance}
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--fg);cursor:pointer;min-width:0}
-.opt:hover:not([disabled]){border-color:var(--blue)}
-.opt .k{flex:none;width:22px;height:22px;border-radius:3px;background:var(--soft);color:var(--green);font-weight:700;font-size:.8rem;display:grid;place-items:center;margin-top:1px}
+.opt:hover:not([disabled]){border-color:var(--brand)}
+.opt .k{flex:none;width:22px;height:22px;border-radius:3px;background:var(--soft);color:var(--brand-text);font-weight:700;font-size:.8rem;display:grid;place-items:center;margin-top:1px}
 .opt span.t{min-width:0;overflow-wrap:anywhere}
 .opt[disabled]{cursor:default}
 .opt.good{background:var(--good-bg);border-color:var(--good-line);color:var(--good-fg)}
@@ -86,31 +90,40 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
 .opt.dim{opacity:.6}
 .fb{margin-top:14px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:var(--soft);font-size:.92rem}
 .fb strong.ok{color:var(--good-fg)} .fb strong.no{color:var(--bad-fg)}
-.sheet{margin-top:8px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.88rem}
-.sheet dt{font-weight:700;color:var(--muted)} .sheet dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.sheet{margin-top:8px;display:grid;grid-template-columns:minmax(86px,34%) minmax(0,1fr);gap:4px 12px;font-size:.88rem}
+.sheet dt{font-weight:700;color:var(--muted);overflow-wrap:anywhere} .sheet dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .sheet dd.hl{font-weight:600;color:var(--fg)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .keys{color:var(--muted);font-size:.8rem}
-.score{font-family:var(--font-head);font-size:2.4rem;font-weight:700;color:var(--green);margin:0}
+.score{font-family:var(--font-head);font-size:2.4rem;font-weight:700;color:var(--brand-text);margin:0}
 .cats{display:grid;gap:10px;margin:14px 0}
-.cats div{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.cats>div{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:.9rem}
 .cats .bar{height:10px}
 .wrong{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
 .wrong li{border:1px solid var(--line);border-left:4px solid var(--merke-line);padding:8px 12px;border-radius:3px;background:var(--surface);font-size:.9rem}
 .wrong b{display:block}
 .mk{background:var(--merke-bg);border:1px solid var(--merke-line);color:var(--merke-fg);padding:10px 12px;border-radius:3px;font-size:.88rem;margin-top:12px}
 #upd[hidden]{display:none!important}
-#top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:var(--green-ink);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.28);z-index:40;display:flex;align-items:center;justify-content:center}
+.qimg{margin:0 0 12px}
+.imgnote{margin:8px auto 0;max-width:320px;font-size:.84rem;color:var(--muted);text-align:center}
+.imgnote b{color:var(--mark)}
+.qimg img{display:block;width:min(100%,320px);height:auto;margin:0 auto;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in}
+.mimg{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mimg img{width:min(100%,200px);height:auto;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in;display:block}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#zoom[hidden]{display:none!important}
+#zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:4px}
+#top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:var(--brand-ink);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.28);z-index:40;display:flex;align-items:center;justify-content:center}
 #top[hidden]{display:none!important}
 #upd:not([hidden]) ~ #top{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media print{#top{display:none!important}}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{flex:1}
-.cs-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;padding:12px 14px;margin-bottom:10px;min-width:0}
+.cs-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:12px 14px;margin-bottom:10px;min-width:0}
 .cs-card h3{font-family:var(--font-head);font-size:1.05rem;margin:0 0 6px}
 .cs-card .tg{font-weight:400;font-size:.78rem;color:var(--muted);font-family:var(--font-body);margin-left:6px}
 .cs-card .sheet{margin-top:0}
-.cs-gh{font-family:var(--font-head);font-size:1.2rem;margin:20px 0 8px;color:var(--green)}
+.cs-gh{font-family:var(--font-head);font-size:1.2rem;margin:20px 0 8px;color:var(--brand-text)}
 .cs-gh small{font-family:var(--font-body);font-size:.8rem;color:var(--muted);font-weight:400;margin-left:6px}
 @media print{.top,.tabs,#csChips{display:none}.cs-card{break-inside:avoid}}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
@@ -120,7 +133,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
 
 
 <div class="top"><div>
-  <h1>Muskel-Quiz Hüfte und Knie</h1>
+  <h1>Anatomie-Quiz Hüfte, Knie und Fuß</h1>
   <p id="lead"></p>
 </div></div>
 
@@ -131,7 +144,11 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   </div>
   <section id="sheets" hidden>
     <div class="panel">
-      <p class="label">Muskelgruppen <span style="font-weight:400;text-transform:none;letter-spacing:0">(mehrere möglich)</span></p>
+      <div class="group">
+        <p class="label">Thema</p>
+        <div class="row seg" id="csMode"></div>
+      </div>
+      <p class="label" id="csLabel">Muskelgruppen <span style="font-weight:400;text-transform:none;letter-spacing:0">(mehrere möglich)</span></p>
       <div class="row" id="csChips"></div>
     </div>
     <div id="csBody"></div>
@@ -139,20 +156,24 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   <section id="setup">
     <div class="panel">
       <div class="group">
+        <p class="label">Quiz-Art</p>
+        <div class="row seg" id="mode"></div>
+      </div>
+      <div class="group" id="gArea">
         <p class="label">Bereich</p>
         <div class="row seg" id="area"></div>
       </div>
-      <div class="group">
-        <p class="label">Muskelgruppe <span style="font-weight:400;text-transform:none;letter-spacing:0">(keine Auswahl = alle Gruppen)</span></p>
+      <div class="group" id="gGroups">
+        <p class="label" id="gGroupsLbl">Muskelgruppe <span style="font-weight:400;text-transform:none;letter-spacing:0">(keine Auswahl = alle Gruppen)</span></p>
         <div class="row" id="groups"></div>
       </div>
       <div class="group">
         <p class="label">Fragetypen</p>
         <div class="row" id="cats"></div>
       </div>
-      <div class="group">
+      <div class="group" id="gList">
         <details>
-          <summary>Einzelne Muskeln auswählen</summary>
+          <summary id="gListSum">Einzelne Muskeln auswählen</summary>
           <div id="mgroups"></div>
         </details>
       </div>
@@ -160,7 +181,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
         <p class="label">Reihenfolge</p>
         <select id="order" aria-label="Reihenfolge">
           <option value="mix">Gemischt</option>
-          <option value="muscle">Nach Muskel (alle vier Fragen hintereinander)</option>
+          <option value="muscle">Nach Muskel (alle Fragen zu einem Muskel hintereinander)</option>
           <option value="group">Nach Muskelgruppe (Gruppe für Gruppe)</option>
         </select>
       </div>
@@ -169,7 +190,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       <button class="btn" id="go">Quiz starten</button>
       <span class="count" id="count"></span>
     </div>
-    <p class="count" id="ver" style="margin-top:14px">Version 6</p>
+    <p class="count" id="ver" style="margin-top:14px">Version 45</p>
   </section>
 
   <section id="play" hidden>
@@ -177,6 +198,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       <div class="bar" aria-hidden="true"><i id="prog"></i></div>
       <div class="meta"><span id="pos"></span><span id="sc"></span></div>
       <div class="tags" id="tags"></div>
+      <div class="qimg" id="qimg" hidden></div>
       <h2 class="prompt" id="prompt" style="color:inherit"></h2>
       <div class="opts" id="opts" role="group" aria-labelledby="prompt"></div>
       <div class="fb" id="fb" hidden aria-live="polite"></div>
@@ -193,7 +215,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       <p class="label">Ergebnis</p>
       <p class="score" id="final"></p>
       <div class="cats" id="bycat"></div>
-      <p class="label">Nach Muskelgruppe</p>
+      <p class="label" id="bygroupLabel">Nach Muskelgruppe</p>
       <div class="cats" id="bygroup"></div>
       <div id="wrongbox"></div>
     </div>
@@ -235,12 +257,61 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
    {n:'M. gracilis', g:'kh',
     o:['Ramus inferior ossis pubis',['RInf']], a:['Pes anserinus superficialis',['PesSup']],
     f:['Knie: Flexion, Innenrotation · Hüfte: Adduktion, Flexion',['KF','KIR','HAdd','HF']], i:['N. obturatorius',['Obt']]},
-   {n:'M. gastrocnemius', g:'k',
+   {n:'M. gastrocnemius', g:'kf',
     o:['Condylus medialis und lateralis femoris',['CondFem']], a:['Achillessehne am Tuber calcanei',['Achilles']],
     f:['Knieflexion, Plantarflexion im oberen Sprunggelenk',['KF','PF']], i:['N. tibialis',['Tib']]},
-   {n:'M. plantaris', g:'k',
+   {n:'M. plantaris', g:'kf',
     o:['Femur (laterale Suprakondylarlinie)',['SupraLat']], a:['Achillessehne oder Calcaneus (variabel)',['Achilles']],
     f:['Schwache Plantarflexion und Knieflexion',['PF','KF']], i:['N. tibialis',['Tib']]},
+   {n:'M. popliteus', g:'k',
+    o:['Condylus lateralis femoris und Hinterhorn des lateralen Meniskus',['CondLatPop','HinterhornLat']], a:['Facies posterior tibiae, oberhalb des Ursprungs des M. soleus',['TibPostPop']],
+    f:['Stabilisiert die dorsale Knieregion, löst über Innenrotation die Schlussrotation (entriegelt das Knie aus der Streckung), zieht bei Beugung den lateralen Meniskus nach hinten; Beugewirkung eher gering',['KStab','KIR','Entr','MenZug','KF']], i:['N. tibialis (L5–S1)',['Tib']],
+    ext:'Im Skript ohne Ursprung, Ansatz, Funktion und Innervation. Angaben von Kenhub (kenhub.com/de/library/anatomie/der-musculus-popliteus).'},
+   {n:'M. tibialis anterior', g:'f',
+    o:['Condylus lateralis tibiae, Membrana interossea',['CondLatTib','MemIO']], a:['Os cuneiforme mediale, Basis des Os metatarsale I',['CunMed','BasMT1']],
+    f:['Dorsalextension, Supination (Inversion), bremst exzentrisch die Fußsenkung beim Gehen',['DE','Inv','ExzFS']], i:['N. fibularis profundus',['FibProf','FibCom']]},
+   {n:'M. extensor hallucis longus', g:'f',
+    o:['Fibula (mittleres Drittel), Membrana interossea',['FibMitt','MemIO']], a:['Phalanx distalis des Hallux',['PhDistHal']],
+    f:['Extension des Hallux, Dorsalextension im OSG',['HalE','DE']], i:['N. fibularis profundus',['FibProf','FibCom']]},
+   {n:'M. extensor digitorum longus', g:'f',
+    o:['Condylus lateralis tibiae, Fibula (vordere Fläche), Membrana interossea',['CondLatTib','FibAnt','MemIO']], a:['Dorsalaponeurosen der Zehen II–V',['DorsApo']],
+    f:['Zehenextension II–V, Dorsalextension im OSG, Eversion',['ZE','DE','Ev']], i:['N. fibularis profundus',['FibProf','FibCom']]},
+   {n:'M. fibularis tertius', g:'f',
+    o:['Distale Fibula (vordere Fläche)',['FibDistAnt']], a:['Basis des Os metatarsale V (dorsal)',['BasMT5D']],
+    f:['Dorsalextension, Eversion (kann bei manchen Menschen fehlen)',['DE','Ev']], i:['N. fibularis profundus',['FibProf','FibCom']]},
+   {n:'M. fibularis longus', g:'f',
+    o:['Caput fibulae, proximale zwei Drittel der Fibula',['CapFibO','FibProx']], a:['Os cuneiforme mediale, Basis des Os metatarsale I (plantar)',['CunMed','BasMT1']],
+    f:['Eversion, Plantarflexion, stabilisiert das Quergewölbe',['Ev','PF','QGew']], i:['N. fibularis superficialis',['FibSup','FibCom']]},
+   {n:'M. fibularis brevis', g:'f',
+    o:['Distale zwei Drittel der lateralen Fibula',['FibDist23']], a:['Tuberositas ossis metatarsi V',['TubMT5']],
+    f:['Eversion, Plantarflexion, stabilisiert den lateralen Rückfuß gegen Umknicken',['Ev','PF','LatRF']], i:['N. fibularis superficialis',['FibSup','FibCom']]},
+   {n:'M. soleus', g:'f',
+    o:['Tibia (Linea musculi solei), Caput fibulae',['LinSol','CapFibO']], a:['Achillessehne am Tuber calcanei',['Achilles']],
+    f:['Plantarflexion im OSG, starke venöse Muskelpumpe (eingelenkig)',['PF','Pumpe']], i:['N. tibialis',['Tib']]},
+   {n:'M. tibialis posterior', g:'f',
+    o:['Membrana interossea, Tibia und Fibula (Facies posterior)',['MemIO','TibPost','FibPost']], a:['Tuberositas ossis navicularis',['TubNav']],
+    f:['Plantarflexion, Inversion/Supination, wichtigste Stütze des medialen Längsgewölbes',['PF','Inv','LGew']], i:['N. tibialis',['Tib']]},
+   {n:'M. flexor digitorum longus', g:'f',
+    o:['Tibia (Facies posterior, unterhalb der Linea musculi solei)',['TibPostFDL']], a:['Endphalangen der Zehen II–V',['PhDist25']],
+    f:['Zehenflexion II–V, unterstützt Plantarflexion und das Längsgewölbe',['ZF','PF','LGew']], i:['N. tibialis',['Tib']]},
+   {n:'M. flexor hallucis longus', g:'f',
+    o:['Membrana interossea, Fibula (Facies posterior)',['MemIO','FibPost']], a:['Endphalanx des Hallux',['PhDistHal']],
+    f:['Flexion des Hallux, unterstützt Plantarflexion, wichtig für den Abstoß',['HalF','PF','Abstoss']], i:['N. tibialis',['Tib']]},
+   {n:'M. abductor hallucis', g:'f',
+    o:['Calcaneus (medial/plantar), Plantaraponeurose',['Calc','PlApo']], a:['Grundglied des Hallux, mediale Sesambeinregion',['GrundHal']],
+    f:['Abduktion des Hallux, mediale Fußkontrolle im Stand',['HalAbd','MedFK']], i:['N. plantaris medialis',['PlMed']]},
+   {n:'M. flexor digitorum brevis', g:'f',
+    o:['Calcaneus, Plantaraponeurose',['Calc','PlApo']], a:['Mittelphalangen der Zehen II–V',['MPh25']],
+    f:['Flexion der Zehen II–V, unterstützt Bodenkontakt und plantare Stabilität',['ZF','PlStab']], i:['N. plantaris medialis',['PlMed']]},
+   {n:'M. adductor hallucis', g:'f',
+    o:['Caput obliquum: Os cuboideum, Os cuneiforme laterale; Caput transversum: Articulationes metatarsophalangeales',['CuboCun','MTPGel']], a:['Basis des Hallux (Grundglied)',['GrundHal']],
+    f:['Adduktion des Hallux, unterstützt Quergewölbe und Vorfußspannung',['HalAdd','QGew']], i:['N. plantaris lateralis',['PlLat']]},
+   {n:'Mm. interossei', g:'f',
+    o:['Gegenüberliegende Seiten der Ossa metatarsalia I–V',['MTGegen']], a:['Phalanges proximales II–IV, Dorsalaponeurose des Fußrückens',['PhProx24','DorsApo']],
+    f:['Grundgelenk der 2.–4. Zehe: Flexion, Abduktion · Mittel- und Endgelenk der 2.–4. Zehe: Extension',['MTPF','ZAbd','IPE']], i:['N. plantaris lateralis',['PlLat']]},
+   {n:'Mm. lumbricales', g:'f',
+    o:['Sehnen des M. flexor digitorum longus',['FDLSehnen']], a:['Phalanges proximales II–V, Dorsalaponeurose des Fußes',['PhProx25','DorsApo']],
+    f:['Grundgelenk der 2.–5. Zehe: Flexion, Adduktion · Mittel- und Endgelenk der 2.–5. Zehe: Extension',['MTPF','ZAdd','IPE']], i:['N. plantaris medialis und N. plantaris lateralis',['PlMed','PlLat']]},
    {n:'M. tensor fasciae latae', g:'kh',
     o:['Crista iliaca und SIAS',['CristaIl','SIAS']], a:['Tractus iliotibialis',['Tractus']],
     f:['Hüfte: Flexion, Abduktion, Innenrotation · Knie: stabilisiert die Schlussrotation',['HF','HAbd','HIR','KSchl']], i:['N. gluteus superior',['GlS']]},
@@ -289,40 +360,174 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
     o:['Tuber ischiadicum',['TuberIsch']], a:['Crista intertrochanterica',['CristaIT']],
     f:['Außenrotation, Adduktion',['HAR','HAdd']], i:['Plexus sacralis (N. musculi quadrati femoris)',['PlexS','NQuad']]}
   ];
-  // Muskelgruppen nach Hauptfunktion; ein Muskel kann in mehreren Gruppen stehen.
+  // Muskelgruppen nach allen im Skript genannten Funktionen; ein Muskel kann in mehreren Gruppen stehen.
   var GROUPS = [
-    {label:'Hüftflexoren', list:['M. iliopsoas','M. rectus femoris','M. sartorius','M. tensor fasciae latae','M. pectineus']},
-    {label:'Hüftextensoren', list:['M. gluteus maximus','M. biceps femoris, Caput longum','M. semitendinosus','M. semimembranosus','M. adductor magnus']},
-    {label:'Abduktoren', list:['M. gluteus medius','M. gluteus minimus','M. tensor fasciae latae']},
-    {label:'Adduktoren', list:['M. adductor longus','M. adductor brevis','M. adductor magnus','M. gracilis','M. pectineus']},
-    {label:'Innenrotatoren', list:['M. tensor fasciae latae','M. gluteus medius','M. gluteus minimus','M. semitendinosus','M. semimembranosus']},
-    {label:'Außenrotatoren', list:['M. gluteus maximus','M. piriformis','M. gemellus superior','M. gemellus inferior','M. obturatorius internus','M. obturatorius externus','M. quadratus femoris','M. biceps femoris, Caput longum','M. biceps femoris, Caput breve']},
+    {label:'Hüftflexoren', list:['M. iliopsoas','M. rectus femoris','M. sartorius','M. tensor fasciae latae','M. pectineus','M. gracilis','M. adductor longus','M. adductor brevis','M. gluteus medius','M. gluteus minimus']},
+    {label:'Hüftextensoren', list:['M. gluteus maximus','M. biceps femoris, Caput longum','M. semitendinosus','M. semimembranosus','M. adductor magnus','M. gluteus medius','M. gluteus minimus','M. gemellus superior','M. gemellus inferior','M. obturatorius internus']},
+    {label:'Abduktoren', list:['M. gluteus medius','M. gluteus minimus','M. tensor fasciae latae','M. sartorius','M. gluteus maximus','M. piriformis','M. gemellus superior','M. gemellus inferior','M. obturatorius internus']},
+    {label:'Adduktoren', list:['M. adductor longus','M. adductor brevis','M. adductor magnus','M. gracilis','M. pectineus','M. gluteus maximus','M. gemellus superior','M. gemellus inferior','M. obturatorius internus','M. obturatorius externus','M. quadratus femoris']},
+    {label:'Innenrotatoren', list:['M. tensor fasciae latae','M. gluteus medius','M. gluteus minimus','M. semitendinosus','M. semimembranosus','M. adductor magnus','M. piriformis','M. sartorius','M. gracilis','M. popliteus']},
+    {label:'Außenrotatoren', list:['M. gluteus maximus','M. piriformis','M. gemellus superior','M. gemellus inferior','M. obturatorius internus','M. obturatorius externus','M. quadratus femoris','M. biceps femoris, Caput longum','M. biceps femoris, Caput breve','M. sartorius','M. iliopsoas','M. pectineus','M. adductor longus','M. adductor brevis','M. adductor magnus','M. gluteus medius','M. gluteus minimus']},
     {label:'Knieextensoren (Quadrizeps)', list:['M. rectus femoris','M. vastus medialis','M. vastus lateralis','M. vastus intermedius']},
-    {label:'Knieflexoren', list:['M. biceps femoris, Caput longum','M. biceps femoris, Caput breve','M. semitendinosus','M. semimembranosus','M. gastrocnemius']},
+    {label:'Knieflexoren', list:['M. biceps femoris, Caput longum','M. biceps femoris, Caput breve','M. semitendinosus','M. semimembranosus','M. gracilis','M. sartorius','M. gastrocnemius','M. plantaris','M. popliteus']},
     {label:'Pes anserinus', list:['M. sartorius','M. gracilis','M. semitendinosus','M. semimembranosus']},
-    {label:'Sonstige', list:['M. plantaris']}
+    {label:'Sonstige', list:['M. plantaris']},
+    {label:'Plantarflexoren', list:['M. gastrocnemius','M. soleus','M. plantaris','M. tibialis posterior','M. flexor digitorum longus','M. flexor hallucis longus','M. fibularis longus','M. fibularis brevis']},
+    {label:'Dorsalextensoren (Fußheber)', list:['M. tibialis anterior','M. extensor hallucis longus','M. extensor digitorum longus','M. fibularis tertius']},
+    {label:'Evertoren', list:['M. fibularis longus','M. fibularis brevis','M. fibularis tertius','M. extensor digitorum longus']},
+    {label:'Inversoren (Supinatoren)', list:['M. tibialis anterior','M. tibialis posterior']},
+    {label:'Zehenflexoren', list:['M. flexor digitorum longus','M. flexor hallucis longus','M. flexor digitorum brevis','Mm. lumbricales','Mm. interossei']},
+    {label:'Zehenabduktoren', list:['M. abductor hallucis','Mm. interossei']},
+    {label:'Zehenadduktoren', list:['M. adductor hallucis','Mm. lumbricales']},
+    {label:'Zehenextensoren', list:['M. extensor hallucis longus','M. extensor digitorum longus','Mm. interossei','Mm. lumbricales']},
+    {label:'Intrinsische Fußmuskeln', list:['M. abductor hallucis','M. flexor digitorum brevis','Mm. interossei','Mm. lumbricales','M. adductor hallucis']},
+    {label:'Vordere Loge', list:['M. tibialis anterior','M. extensor hallucis longus','M. extensor digitorum longus','M. fibularis tertius']},
+    {label:'Laterale Loge', list:['M. fibularis longus','M. fibularis brevis']},
+    {label:'Hintere Loge, oberflächlich', list:['M. gastrocnemius','M. soleus','M. plantaris']},
+    {label:'Hintere Loge, tief', list:['M. tibialis posterior','M. flexor digitorum longus','M. flexor hallucis longus']}
   ];
+  // Abbildungen aus dem Skript (Kenhub), nur zur privaten Nutzung
+  var IMGS = {"M. popliteus":["popliteus-000.jpg"],"M. tibialis anterior":["fu-tibant.jpg"],"M. extensor hallucis longus":["fu-ehl.jpg"],"M. extensor digitorum longus":["fu-edl.jpg"],"M. fibularis tertius":["fu-ft.jpg"],"M. fibularis longus":["fu-fl1.jpg","fu-fl2.jpg"],"M. fibularis brevis":["fu-fb.jpg"],"M. soleus":["fu-soleus.jpg"],"M. tibialis posterior":["fu-tibpost.jpg"],"M. flexor digitorum longus":["fu-fdl.jpg"],"M. flexor hallucis longus":["fu-fhl.jpg"],"M. abductor hallucis":["fu-abdh.jpg"],"M. flexor digitorum brevis":["fu-fdb.jpg"],"M. adductor hallucis":["fu-addh.jpg"],"Mm. interossei":["fu-inter1.jpg","fu-inter2.jpg"],"Mm. lumbricales":["fu-lumb.jpg"],"M. gluteus maximus":["s157-000.jpg"],"M. pectineus":["pectineus-000.jpg"],"M. gracilis":["gracilis-000.jpg"],"M. tensor fasciae latae":["tfl-000.jpg"],"M. rectus femoris": ["s62-000.jpg"], "M. vastus medialis": ["s63-000.jpg"], "M. vastus lateralis": ["s64-000.jpg"], "M. vastus intermedius": ["s65-000.jpg"], "M. sartorius": ["s69-000.jpg", "s69-001.jpg"], "M. biceps femoris, Caput longum": ["s77-000.jpg"], "M. biceps femoris, Caput breve": ["s77-000.jpg"], "M. semitendinosus": ["s78-000.jpg"], "M. semimembranosus": ["s79-000.jpg"], "M. adductor longus": ["s132-000.jpg"], "M. adductor brevis": ["s133-000.jpg"], "M. adductor magnus": ["s134-000.jpg"], "M. gluteus medius": ["s145-000.jpg"], "M. gluteus minimus": ["s146-000.jpg"], "M. piriformis": ["s160-000.jpg"], "M. gemellus superior": ["s161-000.jpg"], "M. gemellus inferior": ["s161-000.jpg"], "M. obturatorius internus": ["s162-000.jpg"], "M. obturatorius externus": ["s163-000.jpg"], "M. quadratus femoris": ["s164-000.jpg"], "M. iliopsoas": ["s340-000.jpg"], "M. gastrocnemius": ["s413-000.jpg"], "M. plantaris": ["s415-000.jpg"]};
+  var IMGDATA = window.IMGDATA || {};
+  function isrc(f){return IMGDATA[f]||'img/'+f;}
+  function imgHtml(m,cls){
+    var l=m.imgs||IMGS[m.n];if(!l)return '';
+    return '<div class="'+cls+'">'+l.map(function(f){return '<img src="'+isrc(f)+'" alt="Abbildung '+esc(m.n)+'" loading="lazy" data-zoom="1">';}).join('')+'</div>';
+  }
   M.forEach(function(m){m.gr=GROUPS.filter(function(g){return g.list.indexOf(m.n)>-1;}).map(function(g){return g.label;});});
-  var CATS = [
-    {id:'o', label:'Ursprung', q:function(m){return 'Wo entspringt der '+m+'?';}},
-    {id:'a', label:'Ansatz', q:function(m){return 'Wo setzt der '+m+' an?';}},
-    {id:'f', label:'Funktion', q:function(m){return 'Welche Funktion passt zum '+m+'?';}},
-    {id:'i', label:'Innervation', q:function(m){return 'Von welchem Nerv wird der '+m+' versorgt?';}}
+  /* Bild-Quiz: ein Eintrag pro Abbildung; Muskeln mit gemeinsamem Bild werden zusammengefasst */
+  var ENT = (function(){
+    var byKey={},order=[];
+    M.forEach(function(m){
+      var l=IMGS[m.n];if(!l)return;
+      var k=l.join('|');if(!byKey[k]){byKey[k]={files:l,ms:[]};order.push(k);}
+      byKey[k].ms.push(m);
+    });
+    var NAMES={'M. biceps femoris, Caput longum':'M. biceps femoris (Caput longum und Caput breve)','M. gemellus superior':'Mm. gemelli (superior und inferior)'};
+    function lab(n){var p=n.split(', ');return p[1]?p[1]:n.split(' ').pop();}
+    return order.map(function(k){
+      var e=byKey[k],ms=e.ms,m0=ms[0],p={n:ms.length===1?m0.n:(NAMES[m0.n]||ms.map(function(x){return x.n;}).join(' + ')),imgs:e.files,ms:ms,multi:ms.length>1||/^Mm\./.test(m0.n),gr:[]};
+      ms.forEach(function(x){x.gr.forEach(function(g){if(p.gr.indexOf(g)<0)p.gr.push(g);});});
+      p.g=ms.every(function(x){return x.g===m0.g;})?m0.g:'kh';
+      ['o','a','f','i'].forEach(function(f){
+        if(!ms.every(function(x){return x[f];}))return;
+        var same=ms.every(function(x){return x[f][0]===m0[f][0];});
+        if(same){p[f]=m0[f];return;}
+        var tok=[];ms.forEach(function(x){x[f][1].forEach(function(t){if(tok.indexOf(t)<0)tok.push(t);});});
+        p[f]=[ms.map(function(x){return lab(x.n)+': '+x[f][0];}).join('; '),tok];
+      });
+      return p;
+    });
+  })();
+  var ICATS = [
+    {id:'in',row:'',img:1,hideName:1,label:'Muskel erkennen',q:function(m){return m.multi?'Welche Muskeln sind abgebildet?':'Welcher Muskel ist abgebildet?';}},
+    {id:'io',row:'o',img:1,hideName:1,label:'Ursprung (Bild)',q:function(m){return m.multi?'Wo entspringen die abgebildeten Muskeln?':'Wo entspringt der abgebildete Muskel?';}},
+    {id:'ia',row:'a',img:1,hideName:1,label:'Ansatz (Bild)',q:function(m){return m.multi?'Wo setzen die abgebildeten Muskeln an?':'Wo setzt der abgebildete Muskel an?';}}
   ];
-  var AREAS = [{id:'k',label:'Knie'},{id:'h',label:'Hüfte'},{id:'kh',label:'Beides'}];
+  /* Nerven-Quiz */
+  var NV = [{"n": "N. femoralis", "fam": "Plexus lumbalis", "o": ["Plexus lumbalis", ["PlLumb"]], "seg": "L1–L3 (Anteile von Th12 und L4)", "mu": ["Quadrizeps, M. sartorius, M. iliopsoas, M. pectineus", ["Quad", "Sart", "Ilio", "Pect"]], "v": "Entsteht im M. psoas major, zieht unter dem Leistenband nach ventral in das vordere Oberschenkelkompartiment; sensibler Endast: N. saphenus.", "imgs": ["nv-femoralis.jpg"], "gr": ["Plexus lumbalis"]}, {"n": "N. obturatorius", "fam": "Plexus lumbalis", "o": ["Plexus lumbalis", ["PlLumb"]], "seg": "L1–L3 (Anteile von Th12 und L4)", "mu": ["Adduktorengruppe, M. gracilis, M. pectineus (Doppelinnervation)", ["Add", "Grac", "Pect"]], "v": "Zwei Äste (R. anterior, R. posterior); zieht zur Beckenwand, durch den Canalis obturatorius in die mediale Oberschenkelregion.", "imgs": ["nv-obturatorius.jpg"], "gr": ["Plexus lumbalis"]}, {"n": "N. gluteus superior", "fam": "Plexus sacralis", "o": ["Plexus sacralis", ["PlSac"]], "seg": "L5–S3 (Anteile von L4 und S4)", "mu": ["M. gluteus medius, M. gluteus minimus, M. tensor fasciae latae", ["GlMed", "GlMin", "TFL"]], "v": "Durch das Foramen ischiadicum majus (oberhalb des M. piriformis) in die seitliche Gesäßregion zu den Abduktoren.", "imgs": ["nv-glsup.jpg"], "gr": ["Plexus sacralis"]}, {"n": "N. gluteus inferior", "fam": "Plexus sacralis", "o": ["Plexus sacralis", ["PlSac"]], "seg": "L5–S3 (Anteile von L4 und S4)", "mu": ["M. gluteus maximus", ["GlMax"]], "v": "Durch das Foramen ischiadicum majus (unterhalb des M. piriformis) direkt in den M. gluteus maximus.", "imgs": ["nv-glinf.jpg"], "gr": ["Plexus sacralis"]}, {"n": "N. ischiadicus", "fam": "Plexus sacralis", "o": ["Plexus sacralis", ["PlSac"]], "seg": "L5–S3 (Anteile von L4 und S4)", "mu": ["Ischiocrurale Muskulatur (über den tibialen Anteil)", ["Ischio"]], "v": "Verlässt das Becken durch das Foramen ischiadicum majus, zieht dorsal am Oberschenkel nach distal und teilt sich in N. tibialis und N. fibularis communis.", "imgs": ["nv-ischiadicus.jpg"], "gr": ["Plexus sacralis"]}, {"n": "N. tibialis", "fam": "Äste des N. ischiadicus", "o": ["N. ischiadicus", ["Isch"]], "mu": ["Ischiocrurale Muskulatur, M. popliteus, Wadenmuskulatur (hintere Unterschenkelloge), plantare Fußmuskeln", ["Ischio", "Pop", "Wade", "Plantar"]], "v": "Zieht dorsal am Oberschenkel durch die Fossa poplitea, weiter durch die hintere Unterschenkelloge und den Tarsaltunnel; plantar über N. plantaris medialis und lateralis.", "imgs": ["nv-tibialis.jpg", "nv-tibialis2.jpg"], "gr": ["Äste des N. ischiadicus"]}, {"n": "N. fibularis communis", "fam": "Äste des N. ischiadicus", "o": ["N. ischiadicus", ["Isch"]], "mu": ["Caput breve des M. biceps femoris, vordere Unterschenkelloge (Dorsalextension), laterale Unterschenkelloge (Eversion)", ["BFb", "Vorn", "Lat"]], "v": "Zieht lateral der Kniekehle sehr oberflächlich um das Caput fibulae und teilt sich in N. fibularis profundus und N. fibularis superficialis.", "imgs": ["nv-fibcomm.jpg"], "gr": ["Äste des N. ischiadicus"]}, {"n": "N. fibularis profundus", "fam": "Äste des N. ischiadicus", "o": ["N. fibularis communis", ["FibCom"]], "mu": ["Vordere Unterschenkelloge: Fußheber und Zehenstrecker", ["Vorn"]], "sens": "1. Zehenzwischenraum", "v": "Verläuft in der vorderen Loge.", "imgs": ["nv-fibprof.jpg"], "gr": ["Äste des N. ischiadicus"]}, {"n": "N. fibularis superficialis", "fam": "Äste des N. ischiadicus", "o": ["N. fibularis communis", ["FibCom"]], "mu": ["Laterale Unterschenkelloge: Evertoren", ["Lat"]], "sens": "großer Teil des Fußrückens", "v": "Verläuft in der lateralen Loge.", "imgs": ["nv-fibsup.jpg"], "gr": ["Äste des N. ischiadicus"]}, {"n": "N. suralis", "fam": "Äste des N. ischiadicus", "o": ["N. tibialis und N. fibularis communis (gemeinsamer Ast)", ["Tib", "FibCom"]], "mu": ["Keine, rein sensibel", []], "sens": "lateraler Fußrand (dorsolateral)", "v": "Rein sensibler, gemeinsamer Ast von N. tibialis und N. fibularis communis.", "imgs": ["nv-suralis.jpg"], "gr": ["Äste des N. ischiadicus"]}, {"n": "N. saphenus", "fam": "Plexus lumbalis", "o": ["N. femoralis (Endast)", ["Fem"]], "mu": ["Keine, rein sensibel", []], "sens": "mediale Unterschenkel- und Fußkante", "v": "Rein sensibler Endast des N. femoralis.", "imgs": ["nv-saphenus.jpg"], "gr": ["Plexus lumbalis"]}];
+  var NGROUPS = [{label:'Plexus lumbalis'},{label:'Plexus sacralis'},{label:'Äste des N. ischiadicus'}];
+  var NCATS = [
+    {id:'nn',row:'',nerve:1,hideName:1,label:'Nerv erkennen',q:function(m){return 'Welcher Nerv ist abgebildet?';}},
+    {id:'no',row:'o',nerve:1,label:'Ursprung',q:function(m){return 'Woraus geht der '+m.n+' direkt hervor?';}},
+    {id:'nm',row:'mu',nerve:1,label:'Innervierte Muskeln',q:function(m){return 'Welche Muskeln innerviert der '+m.n+'?';}}
+  ];
+  var CATS = [
+    {id:'o', label:'Ursprung', q:function(m){return /^Mm\./.test(m)?'Wo entspringen die '+m+'?':'Wo entspringt der '+m+'?';}},
+    {id:'a', label:'Ansatz', q:function(m){return /^Mm\./.test(m)?'Wo setzen die '+m+' an?':'Wo setzt der '+m+' an?';}},
+    {id:'f', label:'Funktion', q:function(m){return /^Mm\./.test(m)?'Welche Funktion haben die '+m+'?':'Welche Funktion passt zum '+m+'?';}},
+    {id:'i', label:'Innervation', q:function(m){return /^Mm\./.test(m)?'Von welchem Nerv werden die '+m+' versorgt?':'Von welchem Nerv wird der '+m+' versorgt?';}}
+  ];
+  // Bereich je Muskelgruppe, damit bei "Alle" erkennbar ist, ob Knie, Hüfte oder Fuß gemeint ist.
+  var GAREA = {'Hüftflexoren':'Hüfte','Hüftextensoren':'Hüfte','Abduktoren':'Hüfte','Adduktoren':'Hüfte','Innenrotatoren':'Hüfte','Außenrotatoren':'Hüfte','Knieextensoren (Quadrizeps)':'Knie','Knieflexoren':'Knie','Pes anserinus':'Knie','Sonstige':'Knie'};
+  function gl(g,always){
+    var a=GAREA[g.label]||(M.some(function(m){return m.gr.indexOf(g.label)>-1;})?'Fuß':'');
+    var short={'Hüftflexoren':'Flexoren','Hüftextensoren':'Extensoren','Knieextensoren (Quadrizeps)':'Extensoren (Quadrizeps)','Knieflexoren':'Flexoren','Intrinsische Fußmuskeln':'Intrinsische Muskeln'};
+    return (a&&(always||st.area==='all'))?a+' · '+(short[g.label]||g.label):g.label;
+  }
+  // Alphabetisch sortieren: erst nach Bereich (Fuß, Hüfte, Knie), dann nach Gruppenname ohne Präfix.
+  GROUPS.sort(function(x,y){
+    var kx=gl(x,true).replace(' · ','\u0001'),ky=gl(y,true).replace(' · ','\u0001');
+    return kx.localeCompare(ky,'de');
+  });
+  // Je Bereich zählen nur Gruppen, die einer Funktion der Gelenke dieses Bereichs entsprechen.
+  // true = alle Mitglieder der Gruppe; Liste = nur diese Muskeln; {ex:[...]} = alle außer diesen.
+  var KNEEF=['M. semitendinosus','M. semimembranosus','M. sartorius','M. gracilis','M. biceps femoris, Caput longum','M. biceps femoris, Caput breve'];
+  var AREAG = {
+    k:{'Knieextensoren (Quadrizeps)':true,'Knieflexoren':true,
+      'Innenrotatoren':['M. semitendinosus','M. semimembranosus','M. sartorius','M. gracilis','M. popliteus'],
+      'Außenrotatoren':['M. biceps femoris, Caput longum','M. biceps femoris, Caput breve']},
+    h:{'Hüftflexoren':true,'Hüftextensoren':true,'Abduktoren':true,'Adduktoren':true,
+      'Innenrotatoren':{ex:['M. semitendinosus','M. semimembranosus','M. sartorius','M. gracilis','M. popliteus']},
+      'Außenrotatoren':{ex:['M. biceps femoris, Caput longum','M. biceps femoris, Caput breve']}},
+    f:{'Plantarflexoren':true,'Dorsalextensoren (Fußheber)':true,'Evertoren':true,'Inversoren (Supinatoren)':true,
+      'Zehenflexoren':true,'Zehenextensoren':true,'Zehenabduktoren':true,'Zehenadduktoren':true}
+  };
+  function inG(m,g){
+    var has=m.gr.indexOf(g.label)>-1,r=AREAG[st.area];
+    if(!r)return has;
+    var k=r[g.label];if(!k)return false;
+    if(k===true)return has;
+    if(k.ex)return has&&k.ex.indexOf(m.n)<0;
+    return k.indexOf(m.n)>-1;
+  }
+  /* ---- Knochen & Gelenke ---- */
+  var JT = [{"n":"Scharniergelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welche Gelenkart ermöglicht nur Flexion/Extension (1 Freiheitsgrad)?","a":"Scharniergelenk","x":[],"z":"Beispiele: Ellenbogen (humeroulnar), Interphalangealgelenke."},{"n":"Drehgelenk (Zapfengelenk)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welche Gelenkart ermöglicht nur Rotation (1 Freiheitsgrad, Zapfen)?","a":"Drehgelenk (Zapfengelenk)","x":[],"z":"Beispiele: proximales/distales Radioulnargelenk, Atlantoaxialgelenk."},{"n":"Kugelgelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welche Gelenkart erlaubt Flexion/Extension, Abduktion/Adduktion und Innen-/Außenrotation (3 Freiheitsgrade)?","a":"Kugelgelenk","x":[],"z":"Beispiele: Hüfte, Schulter."},{"n":"Eigelenk (Ellipsoidgelenk)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welche Gelenkart erlaubt Flexion/Extension und Abduktion/Adduktion (2 Freiheitsgrade), Rotation nur minimal bzw. geführt?","a":"Eigelenk (Ellipsoidgelenk)","x":[],"z":"Beispiele: Handgelenk (radiokarpal), Atlantooccipitalgelenk."},{"n":"Sattelgelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welche Gelenkart erlaubt Flexion/Extension und Abduktion/Adduktion und zusätzlich die Opposition?","a":"Sattelgelenk","x":[],"z":"Beispiel: Daumensattelgelenk (CMC I)."},{"n":"Planes Gelenk (Gleitgelenk)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welche Gelenkart erlaubt vor allem Gleit- und Schiebebewegungen (0–1 Freiheitsgrade)?","a":"Planes Gelenk (Gleitgelenk)","x":[],"z":"Beispiele: Interkarpalgelenke, Femoropatellargelenk, Facettengelenke."},{"n":"Ellenbogengelenk (humeroulnar)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Ellenbogengelenk (humeroulnar)“ an?","a":"Scharniergelenk","x":[],"z":""},{"n":"Interphalangealgelenke","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Interphalangealgelenke“ an?","a":"Scharniergelenk","x":[],"z":""},{"n":"Proximales Radioulnargelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Proximales Radioulnargelenk“ an?","a":"Drehgelenk (Zapfengelenk)","x":[],"z":""},{"n":"Atlantoaxialgelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Atlantoaxialgelenk“ an?","a":"Drehgelenk (Zapfengelenk)","x":[],"z":""},{"n":"Schultergelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Schultergelenk“ an?","a":"Kugelgelenk","x":[],"z":""},{"n":"Radiokarpalgelenk (Handgelenk)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Radiokarpalgelenk (Handgelenk)“ an?","a":"Eigelenk (Ellipsoidgelenk)","x":[],"z":""},{"n":"Atlantooccipitalgelenk","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Atlantooccipitalgelenk“ an?","a":"Eigelenk (Ellipsoidgelenk)","x":[],"z":""},{"n":"Daumensattelgelenk (CMC I)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Daumensattelgelenk (CMC I)“ an?","a":"Sattelgelenk","x":[],"z":""},{"n":"Interkarpalgelenke","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Interkarpalgelenke“ an?","a":"Planes Gelenk (Gleitgelenk)","x":[],"z":""},{"n":"Facettengelenke (Wirbelbogengelenke)","g":"a","gr":"a1","c":"jart","pool":"gart","l":"Gelenkart","p":"Welcher Gelenkart gehört das Gelenk „Facettengelenke (Wirbelbogengelenke)“ an?","a":"Planes Gelenk (Gleitgelenk)","x":[],"z":""},{"n":"Symphysis pubica","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Symphysis pubica“ vor?","a":"Symphyse","x":[],"z":"Faserknorpel, kein Gelenkspalt."},{"n":"Bandscheibe zwischen Wirbelkörpern","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Bandscheibe zwischen Wirbelkörpern“ vor?","a":"Symphyse","x":[],"z":"Faserknorpel (Discus)."},{"n":"Epiphysenfuge (Wachstumsfuge)","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Epiphysenfuge (Wachstumsfuge)“ vor?","a":"Synchondrose","x":[],"z":"Hyaliner Knorpel."},{"n":"Rippenknorpel-Verbindungen","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Rippenknorpel-Verbindungen“ vor?","a":"Synchondrose","x":[],"z":"Knorpelhaft, hyalin."},{"n":"Schädelnähte (Suturen)","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Schädelnähte (Suturen)“ vor?","a":"Synostose","x":[],"z":"Verknöchert."},{"n":"Membrana interossea","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Membrana interossea“ vor?","a":"Syndesmose","x":[],"z":"Bandhaft, wenig Bewegung."},{"n":"Zahn in der Alveole","g":"a","gr":"a2","c":"jart","pool":"syn","l":"Form der Synarthrose","p":"Welche Form der Synarthrose liegt bei „Zahn in der Alveole“ vor?","a":"Gomphosis","x":[],"z":"Zapfenartig fixiert (Bonus-Frage im Skript)."},{"n":"Syndesmose","g":"a","gr":"a2","c":"jmerk","pool":"synm","l":"Merkmal","p":"Wodurch ist die Form „Syndesmose“ gekennzeichnet?","a":"Knochen durch Bänder/Membranen verbunden (Bandhaft)","x":["Gelenkspalt, Synovia und Gelenkkapsel"],"z":""},{"n":"Synchondrose","g":"a","gr":"a2","c":"jmerk","pool":"synm","l":"Merkmal","p":"Wodurch ist die Form „Synchondrose“ gekennzeichnet?","a":"Knorpelhaft aus hyalinem Knorpel, v. a. wachstums- bzw. entwicklungsbedingt","x":[],"z":""},{"n":"Symphyse","g":"a","gr":"a2","c":"jmerk","pool":"synm","l":"Merkmal","p":"Wodurch ist die Form „Symphyse“ gekennzeichnet?","a":"Zusammenhalt durch Faserknorpel","x":[],"z":""},{"n":"Synostose","g":"a","gr":"a2","c":"jmerk","pool":"synm","l":"Merkmal","p":"Wodurch ist die Form „Synostose“ gekennzeichnet?","a":"Verknöcherte Verbindung","x":[],"z":""},{"n":"Gomphosis","g":"a","gr":"a2","c":"jmerk","pool":"synm","l":"Merkmal","p":"Wodurch ist die Form „Gomphosis“ gekennzeichnet?","a":"Zapfenartig fixiert","x":[],"z":""},{"n":"Synarthrose (unechtes Gelenk)","g":"a","gr":"a2","c":"jmerk","pool":"sd","l":"Merkmal","p":"Was kennzeichnet unechte Gelenke (Synarthrosen)?","a":"Kein Gelenkspalt, wenig Bewegung","x":["Gelenkspalt, aber keine Synovia","Gelenkspalt, aber keine Gelenkkapsel","Nur Bewegung in einer Ebene"],"z":""},{"n":"Diarthrose (echtes Gelenk)","g":"a","gr":"a2","c":"jmerk","pool":"sd","l":"Merkmal","p":"Was kennzeichnet echte Gelenke (Diarthrosen)?","a":"Gelenkspalt, Gelenkknorpel, Gelenkkapsel und Synovia","x":[],"z":""},{"n":"Synovia","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Welche Aufgaben hat die Synovia?","a":"Schmiert das Gelenk, ernährt den Knorpel und „spült“ Stoffwechselprodukte","x":[],"z":""},{"n":"Membrana fibrosa","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Lage & Funktion","p":"Welche Lage und Aufgabe hat die Membrana fibrosa der Gelenkkapsel?","a":"Äußere Schicht der Kapsel, stabilisiert das Gelenk","x":[],"z":""},{"n":"Membrana synovialis","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Lage & Funktion","p":"Welche Lage und Aufgabe hat die Membrana synovialis der Gelenkkapsel?","a":"Innere Schicht der Kapsel, produziert die Synovia","x":[],"z":""},{"n":"Meniskus","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Welche Funktionen hat ein Meniskus (Faserknorpel-Keil, z. B. im Knie)?","a":"Kongruenz verbessern, Druck verteilen, Stoß dämpfen und führen","x":[],"z":""},{"n":"Discus articularis","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Was kennzeichnet einen Discus articularis (z. B. Kiefergelenk)?","a":"Faserknorpel-Scheibe als Zwischenkörper, führt Bewegungen und überträgt Kräfte","x":[],"z":""},{"n":"Labrum","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Was kennzeichnet ein Labrum (z. B. Labrum acetabuli, Labrum glenoidale)?","a":"Faserknorpel-Rand, der die Pfanne vertieft und als Dichtlippe die Stabilität erhöht","x":[],"z":""},{"n":"Bursa (Schleimbeutel)","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Welche Aufgabe hat eine Bursa?","a":"Mit Synovia gefülltes Gleitpolster, das Reibung zwischen Sehne, Haut und Knochen reduziert","x":[],"z":""},{"n":"Ligament (Band)","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Welche Aufgabe haben Ligamente an einem Gelenk?","a":"Führung und Stabilität","x":[],"z":""},{"n":"Recessus","g":"a","gr":"a3","c":"jfkt","pool":"zus","l":"Funktion","p":"Was ist ein Recessus?","a":"Synovialaussackung, die Raum für große Bewegungen schafft","x":[],"z":""},{"n":"Pfanne vertiefen für mehr Stabilität","g":"a","gr":"a3","c":"jzuo","pool":"zusn","l":"Zusatzstruktur","p":"Welche Zusatzstruktur passt zu: Pfanne vertiefen für mehr Stabilität?","a":"Labrum","x":[],"z":""},{"n":"Bewegung führen und Kräfte übertragen (primär)","g":"a","gr":"a3","c":"jzuo","pool":"zusn","l":"Zusatzstruktur","p":"Welche Zusatzstruktur passt zu: Bewegung führen und Kräfte übertragen (primär)?","a":"Discus articularis","x":[],"z":""},{"n":"Sehne gleitet über einen Knochenvorsprung","g":"a","gr":"a3","c":"jzuo","pool":"zusn","l":"Zusatzstruktur","p":"Welche Zusatzstruktur passt zu: Sehne gleitet über einen Knochenvorsprung?","a":"Bursa","x":[],"z":""},{"n":"Mehr Raum bei großer Bewegung nötig","g":"a","gr":"a3","c":"jzuo","pool":"zusn","l":"Zusatzstruktur","p":"Welche Zusatzstruktur passt zu: Mehr Raum bei großer Bewegung nötig?","a":"Recessus","x":[],"z":""},{"n":"Knie: Druck und Führung verbessern","g":"a","gr":"a3","c":"jzuo","pool":"zusn","l":"Zusatzstruktur","p":"Welche Zusatzstruktur passt zu: Knie: Druck und Führung verbessern?","a":"Meniskus","x":[],"z":""},{"n":"Femur","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Femur“ an?","a":"Langer Knochen (Os longum)","x":[],"z":""},{"n":"Tibia","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Tibia“ an?","a":"Langer Knochen (Os longum)","x":[],"z":""},{"n":"Humerus","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Humerus“ an?","a":"Langer Knochen (Os longum)","x":[],"z":""},{"n":"Os frontale","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Os frontale“ an?","a":"Platter Knochen (Os planum)","x":[],"z":""},{"n":"Scapula","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Scapula“ an?","a":"Platter Knochen (Os planum)","x":[],"z":""},{"n":"Talus","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Talus“ an?","a":"Kurzer Knochen (Os breve)","x":[],"z":""},{"n":"Os scaphoideum (Kahnbein)","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Os scaphoideum (Kahnbein)“ an?","a":"Kurzer Knochen (Os breve)","x":[],"z":""},{"n":"Patella","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Patella“ an?","a":"Sesambein (Os sesamoideum)","x":[],"z":""},{"n":"Os coxae","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Os coxae“ an?","a":"Unregelmäßiger Knochen (Os irregulare)","x":[],"z":""},{"n":"Wirbel (Os vertebrae)","g":"a","gr":"a4","c":"jkn","pool":"kart","l":"Knochenart","p":"Welcher Knochenart gehört „Wirbel (Os vertebrae)“ an?","a":"Unregelmäßiger Knochen (Os irregulare)","x":[],"z":""},{"n":"Ossa longa","g":"a","gr":"a4","c":"jfkt","pool":"kfn","l":"Aufgabe","p":"Welche Aufgabe haben die Ossa longa?","a":"Hebel und Last (z. B. Femur, Tibia, Humerus, Radius)","x":[],"z":""},{"n":"Ossa brevia","g":"a","gr":"a4","c":"jfkt","pool":"kfn","l":"Aufgabe","p":"Welche Aufgabe haben die Ossa brevia?","a":"Druckverteilung und Stabilität (Hand- und Fußwurzelknochen)","x":[],"z":""},{"n":"Ossa plana","g":"a","gr":"a4","c":"jfkt","pool":"kfn","l":"Aufgabe","p":"Welche Aufgabe haben die Ossa plana?","a":"Schutz und Muskelansatz (Schädelknochen, Scapula, Sternum)","x":[],"z":""},{"n":"Ossa irregularia","g":"a","gr":"a4","c":"jfkt","pool":"kfn","l":"Aufgabe","p":"Welche Aufgabe haben die Ossa irregularia?","a":"Kombinierte Funktionen (z. B. Wirbel)","x":[],"z":""},{"n":"Ossa sesamoidea","g":"a","gr":"a4","c":"jfkt","pool":"kfn","l":"Aufgabe","p":"Welche Aufgabe haben die Ossa sesamoidea?","a":"Hebel verbessern und Schutz (z. B. Patella, Os pisiforme)","x":[],"z":""},{"n":"Kniegelenk","g":"k","gr":"k1","c":"jart","pool":"gart2","l":"Gelenkart","p":"Welcher Gelenkart gehört das Kniegelenk an?","a":"Dreh-Scharniergelenk","x":["Kugelgelenk","Eigelenk (Ellipsoidgelenk)","Sattelgelenk","Planes Gelenk (Gleitgelenk)"],"z":""},{"n":"Kniegelenk","g":"k","gr":"k1","c":"jpartner","pool":"partner","l":"Gelenkpartner","p":"Welche Knochen bilden das Kniegelenk?","a":"Femur, Tibia und Patella","x":["Femur und Fibula","Tibia, Fibula und Talus","Femur und Os coxae"],"z":""},{"n":"Kniegelenk","g":"k","gr":"k1","c":"jbew","pool":"rom","l":"Bewegungsumfang Flexion/Extension","p":"Welcher Bewegungsumfang gilt für Flexion/Extension im Kniegelenk?","a":"Flexion/Extension 150 / 0 / 0°","x":["Flexion/Extension 90 / 10 / 0°","Flexion/Extension 120 / 0 / 20°","Flexion/Extension 180 / 0 / 0°"],"z":""},{"n":"Kniegelenk","g":"k","gr":"k1","c":"jbew","pool":"rom2","l":"Rotation bei 90° Flexion","p":"Welche Rotation ist im Knie bei 90° Flexion möglich?","a":"Innenrotation 10° und Außenrotation 30°","x":["Innenrotation 30° und Außenrotation 10°","Innenrotation 45° und Außenrotation 45°","Keine Rotation möglich"],"z":""},{"n":"Kniegelenk","g":"k","gr":"k1","c":"jbew","pool":"rom3","l":"Rotation bei Streckung","p":"Welche Rotation ist im Knie bei gestrecktem Bein möglich?","a":"Keine (0 / 0 / 0°)","x":["Innenrotation 10° und Außenrotation 30°","Innenrotation 30° und Außenrotation 10°","Innenrotation 45° und Außenrotation 45°"],"z":""},{"n":"Femoropatellargelenk","g":"k","gr":"k1","c":"jart","pool":"gart2","l":"Gelenkart","p":"Welcher Gelenkart entspricht das Femoropatellargelenk (laut Skript)?","a":"Planes Gelenk (Gleitgelenk)","x":["Dreh-Scharniergelenk","Kugelgelenk","Eigelenk (Ellipsoidgelenk)","Sattelgelenk"],"z":""},{"n":"Femorotibialgelenk","g":"k","gr":"k1","c":"jpartner","pool":"partner2","l":"Gelenkpartner","p":"Aus welchen Anteilen besteht die Art. femorotibialis?","a":"Medialer und lateraler Anteil (Femurkondylen – Tibiaplateau)","x":["Nur ein zentraler Anteil (Femur – Patella)","Dorsaler und ventraler Anteil (Tibia – Fibula)","Proximaler und distaler Anteil (Tibia – Talus)"],"z":""},{"n":"Patella","g":"k","gr":"k1","c":"jort","pool":"lage","l":"Lage","p":"Wo liegt die Patella?","a":"Ventral des distalen Femurs und proximal der Tuberositas tibiae","x":["Dorsal des distalen Femurs und distal der Tuberositas tibiae","Ventral der Tibia und distal der Tuberositas tibiae","Lateral der Fibula und proximal des Caput fibulae"],"z":""},{"n":"Menisken","g":"k","gr":"k2","c":"jort","pool":"mans","l":"Ansatz","p":"Wo setzen die Menisken grundsätzlich an?","a":"Area intercondylaris tibiae","x":["Condylus lateralis tibiae","Epicondylus medialis femoris","Caput fibulae"],"z":""},{"n":"Menisken","g":"k","gr":"k2","c":"jfkt","pool":"mfkt","l":"Funktionen","p":"Welche Funktionen haben die Menisken des Knies?","a":"Druckverteilung, Stoßdämpfung, Führung/Stabilität und bessere Kongruenz von Femur und Tibia","x":["Aktive Kniestreckung und Kraftübertragung auf die Tibia","Schmierung des Gelenks und Ernährung des Knorpels","Begrenzung von Valgus- und Varusstress"],"z":""},{"n":"Medialer Meniskus","g":"k","gr":"k2","c":"jort","pool":"mrel","l":"Beziehung","p":"Zu welchen Strukturen hat der mediale Meniskus eine enge Beziehung?","a":"Mediales Tibiaplateau und Lig. collaterale mediale","x":["Lig. collaterale laterale und Caput fibulae","M. popliteus und Ligg. meniscofemoralia","Lig. patellae und Quadrizepssehne"],"z":""},{"n":"Lateraler Meniskus","g":"k","gr":"k2","c":"jort","pool":"mrel","l":"Beziehung","p":"Zu welchen Strukturen hat der laterale Meniskus eine enge Beziehung?","a":"M. popliteus und Ligg. meniscofemoralia","x":[],"z":""},{"n":"Gelenkkapsel des Knies","g":"k","gr":"k2","c":"jmerk","pool":"kap","l":"Aufbau","p":"Aus welchen beiden Schichten besteht die Kniegelenkkapsel?","a":"Membrana fibrosa (außen) und Membrana synovialis (innen)","x":["Membrana fibrosa (innen) und Membrana synovialis (außen)","Periost (außen) und Gelenkknorpel (innen)","Meniskus (außen) und Synovia (innen)"],"z":""},{"n":"Gelenkkapsel des Knies","g":"k","gr":"k2","c":"jmerk","pool":"kapv","l":"Ventrale Verstärkung","p":"Wodurch wird die Kniegelenkkapsel ventral verstärkt?","a":"Quadrizeps, Patella und Lig. patellae","x":["Pes anserinus und Tractus iliotibialis","Ischiocrurale Muskeln und Gastrocnemius","Lig. cruciatum anterius und posterius"],"z":""},{"n":"Gelenkkapsel des Knies","g":"k","gr":"k2","c":"jmerk","pool":"kapv","l":"Seitliche Verstärkung","p":"Wodurch wird die Kniegelenkkapsel medial und lateral verstärkt?","a":"Ligg. collateralia","x":[],"z":""},{"n":"Bursa prepatellaris","g":"k","gr":"k2","c":"jort","pool":"bursa","l":"Lage","p":"Wo liegt die Bursa prepatellaris?","a":"Vor der Patella","x":["In der Kniekehle","Medial an der Tibia","Seitlich der Hüfte"],"z":""},{"n":"Bursa infrapatellaris","g":"k","gr":"k2","c":"jort","pool":"bursa","l":"Lage","p":"Wo liegt die Bursa infrapatellaris?","a":"Unterhalb der Patella","x":[],"z":""},{"n":"Lig. collaterale mediale (MCL)","g":"k","gr":"k3","c":"jzuo","pool":"last","l":"Stabilisiert gegen","p":"Wogegen stabilisiert das Lig. collaterale mediale (MCL) primär?","a":"Valgusstress","x":["Varusstress","Vordere Tibia-Translation","Hintere Tibia-Translation","Rotation in Beugung"],"z":"Enge Beziehung zur Gelenkkapsel."},{"n":"Lig. collaterale mediale (MCL)","g":"k","gr":"k3","c":"jort","pool":"kbez","l":"Beziehung","p":"Welche Beziehung hat das Lig. collaterale mediale?","a":"Enge Beziehung zur Gelenkkapsel","x":["Beziehung zum M. popliteus","Zieht von der Patellaspitze zur Tuberositas tibiae","Verläuft intraartikulär zwischen den Femurkondylen"],"z":""},{"n":"Lig. collaterale laterale (LCL)","g":"k","gr":"k3","c":"jzuo","pool":"last","l":"Stabilisiert gegen","p":"Wogegen stabilisiert das Lig. collaterale laterale (LCL) primär?","a":"Varusstress","x":[],"z":"Beziehung zum M. popliteus."},{"n":"Lig. collaterale laterale (LCL)","g":"k","gr":"k3","c":"jort","pool":"kbez","l":"Beziehung","p":"Welche Beziehung hat das Lig. collaterale laterale?","a":"Beziehung zum M. popliteus","x":[],"z":""},{"n":"Lig. cruciatum anterius (ACL/VKB)","g":"k","gr":"k3","c":"jzuo","pool":"last","l":"Stabilisiert gegen","p":"Wogegen stabilisiert das vordere Kreuzband (ACL) primär?","a":"Vordere Tibia-Translation","x":[],"z":"Hilft außerdem bei der Rotationskontrolle."},{"n":"Lig. cruciatum anterius (ACL/VKB)","g":"k","gr":"k3","c":"jort","pool":"kurs","l":"Ursprung","p":"Wo entspringt das vordere Kreuzband (ACL)?","a":"Area intercondylaris anterior tibiae","x":["Area intercondylaris posterior tibiae","Mediale Fläche des lateralen Femurkondylus","Laterale Fläche des medialen Femurkondylus"],"z":""},{"n":"Lig. cruciatum anterius (ACL/VKB)","g":"k","gr":"k3","c":"jort","pool":"kurs","l":"Ansatz","p":"Wo setzt das vordere Kreuzband (ACL) an?","a":"Mediale Fläche des lateralen Femurkondylus","x":[],"z":""},{"n":"Lig. cruciatum posterius (PCL/HKB)","g":"k","gr":"k3","c":"jzuo","pool":"last","l":"Stabilisiert gegen","p":"Wogegen stabilisiert das hintere Kreuzband (PCL) primär?","a":"Hintere Tibia-Translation","x":[],"z":""},{"n":"Lig. cruciatum posterius (PCL/HKB)","g":"k","gr":"k3","c":"jort","pool":"kurs","l":"Ursprung","p":"Wo entspringt das hintere Kreuzband (PCL)?","a":"Area intercondylaris posterior tibiae","x":[],"z":""},{"n":"Lig. cruciatum posterius (PCL/HKB)","g":"k","gr":"k3","c":"jort","pool":"kurs","l":"Ansatz","p":"Wo setzt das hintere Kreuzband (PCL) an?","a":"Laterale Fläche des medialen Femurkondylus","x":[],"z":""},{"n":"M. popliteus","g":"k","gr":"k3","c":"jort","pool":"pop","l":"Beziehung","p":"Zu welchem Meniskus und welchem Seitenband hat der M. popliteus eine enge Beziehung?","a":"Lateraler Meniskus und Lig. collaterale laterale","x":["Medialer Meniskus und Lig. collaterale mediale","Medialer Meniskus und Lig. collaterale laterale","Lateraler Meniskus und Lig. collaterale mediale"],"z":""},{"n":"M. popliteus","g":"k","gr":"k3","c":"jort","pool":"pop2","l":"Ursprung am Meniskus","p":"Von welcher Meniskusregion entspringt ein Anteil des M. popliteus?","a":"Hinterhorn des lateralen Meniskus","x":["Hinterhorn des medialen Meniskus","Vorderhorn des lateralen Meniskus","Vorderhorn des medialen Meniskus"],"z":""},{"n":"M. popliteus","g":"k","gr":"k3","c":"jfkt","pool":"pop3","l":"Funktion am Meniskus","p":"Was bewirkt der M. popliteus bei der Kniebeugung am lateralen Meniskus?","a":"Er zieht den lateralen Meniskus nach hinten, sodass dieser nicht eingeklemmt wird","x":["Er zieht den medialen Meniskus nach vorn","Er fixiert den Meniskus am Lig. patellae","Er hebt den Meniskus aus dem Gelenkspalt"],"z":""},{"n":"Lig. patellae","g":"k","gr":"k3","c":"jort","pool":"lpat","l":"Verlauf","p":"Wo verläuft das Lig. patellae?","a":"Von der Patellaspitze zur Tuberositas tibiae","x":["Vom Epicondylus medialis femoris zum Condylus medialis tibiae","Vom Caput fibulae zum Condylus lateralis femoris","Von der Area intercondylaris anterior zum lateralen Femurkondylus"],"z":""},{"n":"Hüftgelenk","g":"h","gr":"h1","c":"jart","pool":"gart2","l":"Gelenkart","p":"Welcher Gelenkart gehört das Hüftgelenk an?","a":"Kugelgelenk","x":[],"z":""},{"n":"Hüftgelenk","g":"h","gr":"h1","c":"jpartner","pool":"partner","l":"Gelenkpartner","p":"Welche Knochenanteile bilden das Hüftgelenk?","a":"Caput femoris und Acetabulum","x":[],"z":""},{"n":"Labrum acetabulare","g":"h","gr":"h1","c":"jfkt","pool":"hf","l":"Aufbau & Funktion","p":"Was ist das Labrum acetabulare?","a":"Faserknorpelring am Pfannenrand, der die Pfanne vertieft","x":["Kapselverstärkendes Band zwischen Os ilium und Femur","Verbindung zwischen Caput femoris und Acetabulum","Unterbrechung am unteren Pfannenrand"],"z":""},{"n":"Incisura acetabuli","g":"h","gr":"h1","c":"jfkt","pool":"hf","l":"Aufbau","p":"Was ist die Incisura acetabuli?","a":"Unterbrechung des Pfannenrands am unteren Rand","x":[],"z":""},{"n":"Lig. transversum acetabuli","g":"h","gr":"h1","c":"jfkt","pool":"hf","l":"Funktion","p":"Welche Aufgabe hat das Lig. transversum acetabuli?","a":"Überbrückt die Incisura acetabuli","x":[],"z":""},{"n":"Lig. capitis femoris","g":"h","gr":"h1","c":"jfkt","pool":"hf","l":"Funktion","p":"Was kennzeichnet das Lig. capitis femoris?","a":"Verbindet Caput femoris und Acetabulum und leitet den R. capitis femoris aus der A. iliaca interna zum Caput","x":[],"z":""},{"n":"Gelenkkapsel der Hüfte","g":"h","gr":"h1","c":"jmerk","pool":"hkap","l":"Aufbau","p":"Wie ist die Hüftgelenkkapsel aufgebaut?","a":"Membrana fibrosa (außen), Membrana synovialis (innen); sie umgreift die Halsregion","x":["Nur Membrana synovialis; sie endet am Pfannenrand","Membrana fibrosa (innen), Membrana synovialis (außen); sie umgreift nur das Caput","Ein Faserknorpelring ohne Synovialschicht"],"z":""},{"n":"Bursa trochanterica","g":"h","gr":"h1","c":"jort","pool":"bursa","l":"Lage","p":"Wo liegt die Bursa trochanterica?","a":"Seitlich der Hüfte","x":[],"z":""},{"n":"Lig. iliofemorale","g":"h","gr":"h2","c":"jort","pool":"hlu","l":"Ursprung","p":"Wo entspringt das Lig. iliofemorale?","a":"Spina iliaca anterior inferior (Os ilium)","x":["Ramus superior ossis pubis","Os ischii (Sitzbein)","Spina iliaca posterior superior"],"z":""},{"n":"Lig. iliofemorale","g":"h","gr":"h2","c":"jort","pool":"hla","l":"Ansatz","p":"Wo setzt das Lig. iliofemorale an?","a":"Linea intertrochanterica des Femurs","x":["Crista intertrochanterica","Fovea capitis femoris","Tuberculum adductorium"],"z":""},{"n":"Lig. iliofemorale","g":"h","gr":"h2","c":"jfkt","pool":"hlig","l":"Hemmt","p":"Welche Bewegungen hemmt das Lig. iliofemorale?","a":"Extension und Adduktion","x":["Extension und Abduktion","Extension und Innenrotation","Flexion und Außenrotation"],"z":"Alle drei Außenbänder hemmen die Extension."},{"n":"Lig. pubofemorale","g":"h","gr":"h2","c":"jort","pool":"hlu","l":"Ursprung","p":"Wo entspringt das Lig. pubofemorale?","a":"Ramus superior ossis pubis","x":["Spina iliaca anterior inferior (Os ilium)","Os ischii (Sitzbein)","Tuber ischiadicum"],"z":""},{"n":"Lig. pubofemorale","g":"h","gr":"h2","c":"jort","pool":"hla","l":"Ansatz","p":"Wo setzt das Lig. pubofemorale an?","a":"Linea intertrochanterica des Femurs","x":[],"z":""},{"n":"Lig. pubofemorale","g":"h","gr":"h2","c":"jfkt","pool":"hlig","l":"Hemmt","p":"Welche Bewegungen hemmt das Lig. pubofemorale?","a":"Extension und Abduktion","x":["Extension und Adduktion","Extension und Innenrotation","Flexion und Außenrotation"],"z":""},{"n":"Lig. ischiofemorale","g":"h","gr":"h2","c":"jort","pool":"hlu","l":"Ursprung","p":"Wo entspringt das Lig. ischiofemorale?","a":"Os ischii (Sitzbein)","x":[],"z":"Verläuft zeltförmig an der Hinterseite der Hüfte."},{"n":"Lig. ischiofemorale","g":"h","gr":"h2","c":"jort","pool":"hla","l":"Ansatz","p":"Wo setzt das Lig. ischiofemorale an?","a":"Linea intertrochanterica des Femurs","x":[],"z":""},{"n":"Lig. ischiofemorale","g":"h","gr":"h2","c":"jfkt","pool":"hlig","l":"Hemmt","p":"Welche Bewegungen hemmt das Lig. ischiofemorale?","a":"Extension und Innenrotation","x":["Extension und Adduktion","Extension und Abduktion","Flexion und Außenrotation"],"z":""},{"n":"Blutversorgung der Hüfte","g":"h","gr":"h2","c":"jfkt","pool":"hgef","l":"Hauptversorgung","p":"Welche Arterien versorgen das Hüftgelenk hauptsächlich?","a":"Aa. circumflexae femoris medialis/lateralis aus der A. profunda femoris","x":["A. poplitea und A. tibialis anterior","A. dorsalis pedis","A. subclavia"],"z":""},{"n":"Blutversorgung der Hüfte","g":"h","gr":"h2","c":"jfkt","pool":"hgef","l":"Relevant bei Kindern","p":"Welcher Gefäßast der Hüfte ist bei Kindern relevant?","a":"R. acetabularis aus der A. obturatoria","x":[],"z":""},{"n":"Stabilität der Hüfte","g":"h","gr":"h1","c":"jfkt","pool":"hstab","l":"Faktoren","p":"Wodurch ist die Hüfte so stabil?","a":"Vertiefte Pfanne, Labrum, starker Bandapparat und enge Muskulatur","x":["Flache Pfanne, schlaffe Kapsel und Menisken","Zwei Kreuzbänder und Kollateralbänder","Ein Discus articularis und viele Bursen"],"z":""},{"n":"Oberes Sprunggelenk (OSG)","g":"f","gr":"f1","c":"jart","pool":"gart2","l":"Gelenkart","p":"Welcher Gelenkart gehört das obere Sprunggelenk (Art. talocruralis) an?","a":"Scharniergelenk","x":[],"z":""},{"n":"Oberes Sprunggelenk (OSG)","g":"f","gr":"f1","c":"jpartner","pool":"partner","l":"Gelenkpartner","p":"Welche Knochen bilden das obere Sprunggelenk?","a":"Tibia und Fibula – Talus","x":["Talus – Calcaneus","Calcaneus – Os naviculare","Femur – Tibia"],"z":""},{"n":"Oberes Sprunggelenk (OSG)","g":"f","gr":"f1","c":"jbew","pool":"rom","l":"Bewegungsumfang","p":"Welcher Bewegungsumfang gilt im oberen Sprunggelenk?","a":"Dorsalextension 20°, Plantarflexion 30–50°","x":["Dorsalextension 50°, Plantarflexion 20°","Inversion 20–30°, Eversion 5–10°","Flexion/Extension 150 / 0 / 0°"],"z":""},{"n":"Oberes Sprunggelenk (OSG)","g":"f","gr":"f1","c":"jbew","pool":"dflex","l":"Dorsalextension","p":"Wie verändert sich die Dorsalextension im OSG bei gebeugtem Knie?","a":"Sie ist größer","x":["Sie ist kleiner","Sie bleibt unverändert","Sie ist nicht möglich"],"z":""},{"n":"Oberes Sprunggelenk (OSG)","g":"f","gr":"f1","c":"jbew","pool":"gang","l":"Gehen","p":"Wie viel Dorsalextension braucht normales Gehen?","a":"5–10°","x":["15–20°","0°","25–30°"],"z":""},{"n":"Unteres Sprunggelenk (USG)","g":"f","gr":"f2","c":"jart","pool":"gart2","l":"Gelenkart","p":"Welcher Gelenkart entspricht das untere Sprunggelenk?","a":"Kombiniertes Zapfen-Kugelgelenk","x":["Scharniergelenk","Sattelgelenk","Planes Gelenk (Gleitgelenk)","Eigelenk (Ellipsoidgelenk)"],"z":""},{"n":"Unteres Sprunggelenk (USG)","g":"f","gr":"f2","c":"jpartner","pool":"partner","l":"Gelenkpartner","p":"Welche Knochen bilden das untere Sprunggelenk (Art. talotarsalis)?","a":"Talus – Calcaneus (im vorderen Anteil zusätzlich Os naviculare)","x":[],"z":""},{"n":"Unteres Sprunggelenk (USG)","g":"f","gr":"f2","c":"jbew","pool":"rom","l":"Bewegungsumfang","p":"Welcher Bewegungsumfang gilt im unteren Sprunggelenk?","a":"Inversion 20–30°, Eversion 5–10°","x":[],"z":""},{"n":"Hinteres USG","g":"f","gr":"f2","c":"jart","pool":"usgt","l":"Name & Form","p":"Wie heißt das hintere USG (Zapfengelenk)?","a":"Art. subtalaris","x":["Art. talocruralis","Art. talocalcaneonavicularis","Art. tibiofibularis distalis"],"z":""},{"n":"Vorderes USG","g":"f","gr":"f2","c":"jart","pool":"usgt","l":"Name & Form","p":"Wie heißt das vordere USG (Kugelgelenk)?","a":"Art. talocalcaneonavicularis","x":[],"z":""},{"n":"Pronation","g":"f","gr":"f2","c":"jbew","pool":"ps","l":"Zusammensetzung","p":"Woraus setzt sich die Pronation zusammen?","a":"Eversion + Abduktion + Dorsalextension","x":["Inversion + Adduktion + Plantarflexion","Inversion + Abduktion + Dorsalextension","Eversion + Adduktion + Plantarflexion"],"z":""},{"n":"Supination","g":"f","gr":"f2","c":"jbew","pool":"ps","l":"Zusammensetzung","p":"Woraus setzt sich die Supination zusammen?","a":"Inversion + Adduktion + Plantarflexion","x":[],"z":""},{"n":"Proximales Tibiofibulargelenk","g":"f","gr":"f3","c":"jart","pool":"tfg","l":"Gelenkart","p":"Welcher Gelenkart entspricht das proximale Tibiofibulargelenk?","a":"Amphiarthrose (Diarthrose)","x":["Syndesmose (Synarthrose)","Scharniergelenk","Symphyse"],"z":""},{"n":"Proximales Tibiofibulargelenk","g":"f","gr":"f3","c":"jbew","pool":"tfb","l":"Beweglichkeit","p":"Welche Bewegung hat das proximale Tibiofibulargelenk?","a":"Keine echte ROM, nur Gleitbewegungen zur Anpassung von OSG und USG","x":["Freie Flexion und Extension","Rotation um die Längsachse","Vollständig verknöchert, keine Bewegung"],"z":""},{"n":"Distales Tibiofibulargelenk","g":"f","gr":"f3","c":"jart","pool":"tfg","l":"Gelenkart","p":"Welcher Gelenkart entspricht das distale Tibiofibulargelenk?","a":"Syndesmose (Synarthrose)","x":[],"z":""},{"n":"Distales Tibiofibulargelenk","g":"f","gr":"f3","c":"jbew","pool":"tfb","l":"Mechanik","p":"Wie verhält sich das distale Tibiofibulargelenk bei Dorsalextension und Außenrotation?","a":"Es gibt nach und stabilisiert","x":["Es verknöchert vorübergehend","Es klappt auf und verliert jede Stabilität","Es bleibt starr und verhindert die Bewegung"],"z":""},{"n":"Chopart-Gelenk","g":"f","gr":"f4","c":"jpartner","pool":"partner","l":"Gelenkpartner","p":"Zwischen welchen Knochen liegt das Chopart-Gelenk?","a":"Talus – Os naviculare und Calcaneus – Os cuboideum","x":["Talus und Calcaneus","Ossa cuneiformia und Basen der Ossa metatarsalia","Calcaneus – Os naviculare und Talus – Os cuboideum"],"z":"Im Skript nur als „Sattelgelenk zwischen Talus und Os naviculare“ genannt. Vollständig besteht das Chopart-Gelenk aus Art. talonavicularis und Art. calcaneocuboidea (Kenhub, DocCheck Flexikon)."},{"n":"Chopart-Gelenk","g":"f","gr":"f4","c":"jort","pool":"chopt","l":"Teilgelenke","p":"Aus welchen beiden Teilgelenken besteht das Chopart-Gelenk?","a":"Art. talonavicularis und Art. calcaneocuboidea","x":["Art. subtalaris und Art. talonavicularis","Art. calcaneocuboidea und Art. cuneonavicularis","Art. talocruralis und Art. subtalaris"],"z":""},{"n":"Lisfranc-Gelenk","g":"f","gr":"f4","c":"jpartner","pool":"partner","l":"Gelenkpartner","p":"Zwischen welchen Knochen liegt das Lisfranc-Gelenk?","a":"Ossa cuneiformia und Os cuboideum – Basen der Ossa metatarsalia","x":[],"z":""},{"n":"Lisfranc-Gelenk","g":"f","gr":"f4","c":"jort","pool":"lis","l":"Lisfranc-Linie","p":"Was markiert die Lisfranc-Linie?","a":"Grenze zwischen Mittel- und Vorfuß (häufige Amputationslinie)","x":["Grenze zwischen Rück- und Mittelfuß","Grenze zwischen Unterschenkel und Fuß","Verbindung zwischen Talus und Calcaneus"],"z":""},{"n":"Lig. deltoideum","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. deltoideum?","a":"Kräftiger medialer Bandapparat des OSG; schützt gegen Eversion","x":[],"z":""},{"n":"Lig. talofibulare anterius","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. talofibulare anterius?","a":"Teil des lateralen Bandapparats; wird bei Inversion und Plantarflexion besonders belastet","x":[],"z":""},{"n":"Lig. calcaneofibulare","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. calcaneofibulare?","a":"Teil des lateralen Bandapparats; stabilisiert zusätzlich das untere Sprunggelenk","x":[],"z":""},{"n":"Lig. tibiofibulare anterius inferius","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. tibiofibulare anterius inferius?","a":"Bildet den vorderen Anteil der Syndesmose","x":[],"z":""},{"n":"Lig. tibiofibulare posterius inferius","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. tibiofibulare posterius inferius?","a":"Bildet den hinteren Anteil der Syndesmose","x":[],"z":""},{"n":"Lig. talocalcaneum interosseum","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. talocalcaneum interosseum?","a":"Hält Talus und Calcaneus eng zusammen und limitiert vor allem die Pronation","x":[],"z":""},{"n":"Lig. cervicale","g":"f","gr":"f5","c":"jfkt","pool":"bandbo","l":"Funktion","p":"Welche Funktion hat das Lig. cervicale?","a":"Limitiert die Supination im unteren Sprunggelenk","x":[],"z":""},{"n":"Lig. plantare longum","g":"f","gr":"f6","c":"jfkt","pool":"bandbg","l":"Funktion","p":"Welche Funktion hat das Lig. plantare longum?","a":"Stützt das laterale Längsgewölbe","x":[],"z":""},{"n":"Lig. plantare calcaneonaviculare","g":"f","gr":"f6","c":"jfkt","pool":"bandbg","l":"Funktion","p":"Welche Funktion hat das Lig. plantare calcaneonaviculare?","a":"Stützt Taluskopf und mediales Gewölbe","x":[],"z":""},{"n":"Lig. plantare calcaneocuboideum","g":"f","gr":"f6","c":"jfkt","pool":"bandbg","l":"Funktion","p":"Welche Funktion hat das Lig. plantare calcaneocuboideum?","a":"Stabilisiert das Calcaneocuboidgelenk","x":[],"z":""},{"n":"Plantarfaszie (Aponeurosis plantaris)","g":"f","gr":"f6","c":"jfkt","pool":"bandbg","l":"Funktion","p":"Welche Funktion hat die Plantarfaszie (Aponeurosis plantaris)?","a":"Verankert die Haut mit der Fußsohle (fester Stand) und stabilisiert das Längsgewölbe","x":[],"z":""},{"n":"Lig. deltoideum (Anteile)","g":"f","gr":"f5","c":"jort","pool":"dpart","l":"Anteile","p":"Aus welchen Anteilen besteht das Lig. deltoideum?","a":"Pars tibiotalaris anterior und posterior, Pars tibionavicularis, Pars tibiocalcanea","x":["Pars talofibularis anterior und posterior, Pars calcaneofibularis","Pars tibiofibularis anterior und posterior, Pars interossea","Pars plantaris longa und brevis, Pars calcaneocuboidea"],"z":""},{"n":"Lateraler Bandapparat des OSG","g":"f","gr":"f5","c":"jort","pool":"lat","l":"Bestandteile","p":"Aus welchen Bändern besteht der laterale Bandapparat des OSG?","a":"Lig. calcaneofibulare sowie Lig. talofibulare anterius und posterius","x":["Lig. deltoideum und Lig. calcaneofibulare","Lig. tibiofibulare anterius und posterius inferius","Lig. cervicale und Lig. talocalcaneum interosseum"],"z":""},{"n":"Syndesmose-Belastung","g":"f","gr":"f5","c":"jzuo","pool":"mech2","l":"Belastet durch","p":"Welche Strukturen werden bei Außenrotation und Dorsalextension vor allem belastet?","a":"Syndesmose (Ligg. tibiofibulare anterius/posterius inferius, interossäre Strukturen)","x":["Lig. talofibulare anterius","Lig. deltoideum","Lig. plantare longum"],"z":""},{"n":"Tuber calcanei","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Tuber calcanei“?","a":"Calcaneus","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Tuber ossis navicularis","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Tuber ossis navicularis“?","a":"Os naviculare","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Tuberositas metatarsi V","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Tuberositas metatarsi V“?","a":"Os metatarsale V","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Caput metatarsale I","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Caput metatarsale I“?","a":"Os metatarsale I","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Caput fibulae","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Caput fibulae“?","a":"Fibula","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Malleolus lateralis","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Malleolus lateralis“?","a":"Fibula","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Malleolus medialis","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Malleolus medialis“?","a":"Tibia","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Tuberositas tibiae","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Tuberositas tibiae“?","a":"Tibia","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Crista tibiae (Tibiakante)","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Crista tibiae (Tibiakante)“?","a":"Tibia","x":["Talus","Os cuboideum","Femur"],"z":""},{"n":"Condylus medialis/lateralis tibiae","g":"f","gr":"f8","c":"jkn","pool":"lm","l":"Gehört zu","p":"Zu welchem Knochen gehört die Landmarke „Condylus medialis/lateralis tibiae“?","a":"Tibia","x":["Talus","Os cuboideum","Femur"],"z":""}];
+  var JG = [{"id":"a1","a":"a","label":"Gelenkarten"},{"id":"a2","a":"a","label":"Synarthrosen & Gelenkaufbau"},{"id":"a3","a":"a","label":"Zusatzstrukturen"},{"id":"a4","a":"a","label":"Knochenarten"},{"id":"k1","a":"k","label":"Gelenk & Teilgelenke"},{"id":"k2","a":"k","label":"Menisken, Kapsel & Bursen"},{"id":"k3","a":"k","label":"Bänder"},{"id":"h1","a":"h","label":"Gelenk, Pfanne & Kapsel"},{"id":"h2","a":"h","label":"Außenbänder & Gefäße"},{"id":"f1","a":"f","label":"Oberes Sprunggelenk"},{"id":"f2","a":"f","label":"Unteres Sprunggelenk"},{"id":"f3","a":"f","label":"Tibiofibulargelenke"},{"id":"f4","a":"f","label":"Mittel- & Vorfuß"},{"id":"f5","a":"f","label":"Bänder"},{"id":"f6","a":"f","label":"Fußgewölbe"},{"id":"f8","a":"f","label":"Knochen & Landmarken"}];
+  var JAREA = {a:'Allgemein',k:'Knie',h:'Hüfte',f:'Fuß'};
+  var JCATS = [
+    {id:'jart',joint:1,label:'Gelenkart'},{id:'jpartner',joint:1,label:'Gelenkpartner'},{id:'jbew',joint:1,label:'Bewegung'},
+    {id:'jfkt',joint:1,label:'Funktion'},{id:'jort',joint:1,label:'Lage & Verlauf'},{id:'jmerk',joint:1,label:'Merkmal'},
+    {id:'jzuo',joint:1,label:'Zuordnung'},{id:'jkn',joint:1,label:'Knochen'}
+  ];
+  var JSTOP = ['sowie','oder','nach','dann','auch','dass','wird','nicht','kein','keine','eine','einer','durch','über','unter','dies','alle','beim'];
+  function jtok(s){return (s.toLowerCase().match(/[a-zäöüß]{4,}/g)||[]).filter(function(w){return JSTOP.indexOf(w)<0;});}
+  // Antwortpool je Fragegruppe: eigene Antworten plus ergänzte falsche Alternativen
+  var JPOOL = {};
+  JT.forEach(function(u){var p=JPOOL[u.pool]||(JPOOL[u.pool]={});p[u.a]=1;u.x.forEach(function(t){p[t]=1;});});
+  var JGS = JG.slice().sort(function(x,y){return (JAREA[x.a]+'\u0001'+x.label).localeCompare(JAREA[y.a]+'\u0001'+y.label,'de');});
+  var JGI = {};JGS.forEach(function(g,i){JGI[g.id]=i;});
+  function jgl(g,always){return (always||st.area==='all')?JAREA[g.a]+' · '+g.label:g.label;}
+  function jDistractors(u){
+    var ck=jtok(u.a);
+    var c=Object.keys(JPOOL[u.pool]).filter(function(t){return t!==u.a;}).map(function(t){
+      return {t:t,ov:jtok(t).filter(function(x){return ck.indexOf(x)>-1;}).length,r:Math.random()};
+    }).sort(function(x,y){return x.ov-y.ov||x.r-y.r;});
+    var clean=c.filter(function(x){return x.ov===0;});
+    return (clean.length>=3?shuffle(clean):c).slice(0,3).map(function(x){return x.t;});
+  }
+  function jointQ(u,cat){return {m:u,cat:cat,prompt:u.p,opts:shuffle([u.a].concat(jDistractors(u))),correct:u.a};}
+  function activeJSel(){return Object.keys(st.jgroups).filter(function(k){return st.jgroups[k]&&JG.some(function(g){return g.id===k&&(st.area==='all'||g.a===st.area);});});}
+  function activeJoint(){
+    var sel=activeJSel();
+    return JT.filter(function(u){return inArea(u,st.area)&&!st.off[u.n]&&(!sel.length||sel.indexOf(u.gr)>-1);});
+  }
+  function jEntries(gid,area){var seen={},out=[];JT.forEach(function(u){if(u.gr===gid&&(area==='all'||u.g===area)&&!seen[u.n]){seen[u.n]=1;out.push(u.n);}});return out;}
+  function jSheet(m){
+    var rows=JT.filter(function(x){return x.n===m.n;});
+    return '<dl class="sheet">'+rows.map(function(x){return '<dt>'+esc(x.l)+'</dt><dd'+(x===m?' class="hl"':'')+'>'+esc(x.a)+'</dd>';}).join('')+
+      rows.filter(function(x){return x.z;}).map(function(x){return '<dt>Hinweis</dt><dd>'+esc(x.z)+'</dd>';}).join('')+'</dl>';
+  }
+  var AREAS = [{id:'k',label:'Knie'},{id:'h',label:'Hüfte'},{id:'f',label:'Fuß'},{id:'all',label:'Alle'}];
   var $ = function(id){return document.getElementById(id);};
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  function inArea(m,area){return area==='kh'?true:m.g.indexOf(area)>-1;}
+  function inArea(m,area){return area==='all'||m.g.indexOf(area)>-1;}
 
-  var st = {area:'kh', cats:{o:1,a:1,f:1,i:1}, off:{}, groups:{}, qs:[], idx:0, score:0, answers:[], locked:false};
+  var st = {mode:'text', icats:{in:1,io:1,ia:1}, ncats:{nn:1,no:1,nm:1}, jcats:{jart:1,jpartner:1,jbew:1,jfkt:1,jort:1,jmerk:1,jzuo:1,jkn:1}, jgroups:{}, area:'all', cats:{o:1,a:1,f:1,i:1}, off:{}, groups:{}, qs:[], idx:0, score:0, answers:[], locked:false};
 
   function pool(cat){
     var seen={},out=[];
-    M.forEach(function(m){var t=m[cat][0];if(!seen[t]){seen[t]=1;out.push({t:t,k:m[cat][1]});}});
+    M.forEach(function(m){
+      if(!m[cat])return;var t=m[cat][0];
+      if(!seen[t]){seen[t]={t:t,k:m[cat][1],g:m.g};out.push(seen[t]);}
+      else{for(var x=0;x<m.g.length;x++){if(seen[t].g.indexOf(m.g[x])<0)seen[t].g+=m.g[x];}}
+    });
     return out;
   }
-  function distractors(cat,correct){
+  function sameArea(a,b){for(var x=0;x<a.length;x++){if(b.indexOf(a[x])>-1)return true;}return false;}
+  // Falsche Optionen: bevorzugt ohne Überschneidung mit der richtigen Antwort und aus demselben Bereich (Knie/Hüfte/Fuß)
+  function distractors(cat,correct,g){
     var ck=correct[1];
     var c=pool(cat).filter(function(p){
       if(p.t===correct[0])return false;
@@ -330,27 +535,86 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       return !sub; // Teilmengen wären ebenfalls richtig
     }).map(function(p){
       var ov=p.k.filter(function(x){return ck.indexOf(x)>-1;}).length;
+      return {t:p.t,ov:ov,same:g?(sameArea(g,p.g)?0:1):0,r:Math.random()};
+    }).sort(function(x,y){return (x.ov>0)-(y.ov>0)||x.same-y.same||x.ov-y.ov||x.r-y.r;});
+    return shuffle(c.slice(0,6)).slice(0,3).map(function(x){return x.t;});
+  }
+  function nameDistractors(m){
+    var c=ENT.filter(function(e){return e!==m;}).map(function(e){
+      var sh=e.gr.filter(function(g){return m.gr.indexOf(g)>-1;}).length;
+      return {t:e.n,sh:sh,r:Math.random()};
+    }).sort(function(x,y){return y.sh-x.sh||x.r-y.r;});
+    return shuffle(c.slice(0,6)).slice(0,3).map(function(x){return x.t;});
+  }
+  function genDistractors(list,correct){
+    // list: [{t,k}] – Optionen ohne Überschneidung mit der richtigen Antwort bevorzugen
+    var ck=correct[1],seen={};
+    var c=list.filter(function(p){if(p.t===correct[0]||seen[p.t])return false;seen[p.t]=1;return true;}).map(function(p){
+      var ov=p.k.filter(function(x){return ck.indexOf(x)>-1;}).length;
       return {t:p.t,ov:ov,r:Math.random()};
-    }).sort(function(x,y){return x.ov-y.ov||x.r-y.r;});
-    return c.slice(0,3).map(function(x){return x.t;});
+    });
+    var clean=c.filter(function(x){return x.ov===0;});
+    var pick=clean.length>=3?clean:c.sort(function(x,y){return x.ov-y.ov||x.r-y.r;});
+    return shuffle(pick).slice(0,3).map(function(x){return x.t;});
+  }
+  function nerveQ(m,cat){
+    var correct,opts;
+    if(cat.id==='nn'){
+      var fam=NV.filter(function(e){return e!==m&&e.fam===m.fam;}),oth=NV.filter(function(e){return e!==m&&e.fam!==m.fam;});
+      var d=shuffle(fam).concat(shuffle(oth)).slice(0,3).map(function(e){return e.n;});
+      correct=m.n;opts=shuffle([m.n].concat(d));
+    }else{
+      var f=cat.row;correct=m[f][0];
+      var lst=NV.map(function(e){return {t:e[f][0],k:e[f][1]};}).filter(function(x){return x.t.indexOf(m.n)<0;}); // ein Nerv geht nicht aus sich selbst hervor
+      opts=shuffle([correct].concat(genDistractors(lst,m[f])));
+    }
+    return {m:m,cat:cat,prompt:cat.q(m),opts:opts,correct:correct,img:m.imgs[Math.floor(Math.random()*m.imgs.length)]};
   }
   function makeQ(m,cat){
-    var opts=shuffle([m[cat.id][0]].concat(distractors(cat.id,m[cat.id])));
+    if(cat.joint)return jointQ(m,cat);
+    if(cat.nerve)return nerveQ(m,cat);
+    if(cat.img){
+      var key=cat.row,correct,opts;
+      if(cat.id==='in'){correct=m.n;opts=shuffle([m.n].concat(nameDistractors(m)));}
+      else{correct=m[key][0];opts=shuffle([correct].concat(distractors(key,m[key],m.g)));}
+      return {m:m,cat:cat,prompt:cat.q(m),opts:opts,correct:correct,img:m.imgs[Math.floor(Math.random()*m.imgs.length)]};
+    }
+    var opts=shuffle([m[cat.id][0]].concat(distractors(cat.id,m[cat.id],m.g)));
     return {m:m,cat:cat,prompt:cat.q(m.n),opts:opts,correct:m[cat.id][0]};
   }
-  function selGroups(){return Object.keys(st.groups).filter(function(k){return st.groups[k];});}
+  function selGroups(){return Object.keys(st.groups).filter(function(k){
+    if(!st.groups[k])return false;
+    var g=GROUPS.filter(function(x){return x.label===k;})[0];
+    return !!g&&M.some(function(m){return inArea(m,st.area)&&inG(m,g);});
+  });}
   function activeMuscles(){
     var sel=selGroups();
     return M.filter(function(m){
-      return inArea(m,st.area)&&!st.off[m.n]&&(!sel.length||m.gr.some(function(g){return st.groups[g];}));
+      return inArea(m,st.area)&&!st.off[m.n]&&(!sel.length||GROUPS.some(function(g){return st.groups[g.label]&&inG(m,g);}));
     });
   }
   function groupRank(m){
+    if(typeof m.gr==='string')return JGI[m.gr];
     var sel=selGroups(),r=99;
-    GROUPS.forEach(function(g,i){if(m.gr.indexOf(g.label)>-1&&(!sel.length||st.groups[g.label])&&i<r)r=i;});
+    GROUPS.forEach(function(g,i){if(inG(m,g)&&(!sel.length||st.groups[g.label])&&i<r)r=i;});
     return r;
   }
+  function hasCat(u,c){
+    if(c.joint)return u.c===c.id;
+    if(c.nerve)return true;
+    if(c.img)return c.id==='in'||!!u[c.row];
+    return !!u[c.id];
+  }
+  function countQ(){var n=0,cs=curCats();units().forEach(function(u){cs.forEach(function(c){if(hasCat(u,c))n++;});});return n;}
   function activeCats(){return CATS.filter(function(c){return st.cats[c.id];});}
+  function activeICats(){return ICATS.filter(function(c){return st.icats[c.id];});}
+  function activeEnts(){
+    var act=activeMuscles();
+    return ENT.filter(function(e){return e.ms.some(function(m){return act.indexOf(m)>-1;});});
+  }
+  function activeNCats(){return NCATS.filter(function(c){return st.ncats[c.id];});}
+  function units(){return st.mode==='joint'?activeJoint():(st.mode==='nerve'?NV:(st.mode==='img'?activeEnts():activeMuscles()));}
+  function curCats(){return st.mode==='joint'?JCATS.filter(function(c){return st.jcats[c.id];}):(st.mode==='nerve'?activeNCats():(st.mode==='img'?activeICats():activeCats()));}
   function build(){
     var out=[];
     activeMuscles().forEach(function(m){activeCats().forEach(function(c){out.push(makeQ(m,c));});});
@@ -359,30 +623,67 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
 
   /* Setup */
   function renderSetup(){
-    $('lead').textContent = 'Zu jedem Muskel je eine Frage zu Ursprung, Ansatz, Funktion und Innervation. Alle Angaben stammen aus dem Skript Anatomie UE.';
+    var J=st.mode==='joint',nv=st.mode==='nerve';
+    if(!J&&st.area==='a')st.area='all';
+    $('lead').textContent = J
+      ? 'Zu Gelenken, Bändern, Knochen und Zusatzstrukturen: Gelenkart, Gelenkpartner, Bewegung, Funktion, Lage und Zuordnungen. Alle Angaben stammen aus dem Skript Anatomie UE.'
+      : (nv
+      ? 'Zu jedem Nerv Fragen zu Abbildung, Ursprung und innervierten Muskeln. Alle Angaben und Bilder stammen aus dem Skript Anatomie UE.'
+      : (st.mode==='img'
+      ? 'Zu jeder Abbildung Fragen zu Muskel, Ursprung und Ansatz. Alle Angaben und Bilder stammen aus dem Skript Anatomie UE.'
+      : 'Zu jedem Muskel je eine Frage zu Ursprung, Ansatz, Funktion und Innervation. Alle Angaben stammen aus dem Skript Anatomie UE.'));
+    $('gArea').hidden=nv;$('gGroups').hidden=nv;$('gList').hidden=nv;
+    var og=$('order').querySelector('option[value="group"]');og.disabled=nv;og.hidden=nv;
+    if(nv&&$('order').value==='group')$('order').value='mix';
+    $('order').querySelector('option[value="muscle"]').textContent=J?'Nach Eintrag (alle Fragen zu einem Eintrag hintereinander)':'Nach Muskel (alle Fragen zu einem Muskel hintereinander)';
+    og.textContent=J?'Nach Themenbereich (Bereich für Bereich)':'Nach Muskelgruppe (Gruppe für Gruppe)';
+    $('gGroupsLbl').firstChild.nodeValue=J?'Themenbereich ':'Muskelgruppe ';
+    $('gListSum').textContent=J?'Einzelne Einträge auswählen':'Einzelne Muskeln auswählen';
+    var mo=$('mode');mo.innerHTML='';
+    [{id:'joint',label:'Knochen & Gelenke'},{id:'text',label:'Muskeln (Text)'},{id:'img',label:'Muskeln (Bilder)'},{id:'nerve',label:'Nerven'}].forEach(function(x){
+      var b=document.createElement('button');b.type='button';b.id='mode-'+x.id;
+      b.setAttribute('aria-pressed',st.mode===x.id);b.textContent=x.label;
+      b.onclick=function(){st.mode=x.id;renderSetup();};
+      mo.appendChild(b);
+    });
     var a=$('area');a.innerHTML='';
-    AREAS.forEach(function(x){
-      var n=M.filter(function(m){return inArea(m,x.id);}).length;
+    (J?[AREAS[0],AREAS[1],AREAS[2],{id:'a',label:'Allgemein'},AREAS[3]]:AREAS).forEach(function(x){
       var b=document.createElement('button');b.type='button';b.id='area-'+x.id;
       b.setAttribute('aria-pressed',st.area===x.id);
-      b.innerHTML=esc(x.label)+'<small>'+n+' Muskeln</small>';
+      b.innerHTML=esc(x.label)+'<small>'+(J?JT.filter(function(u){return inArea(u,x.id);}).length+' Fragen':M.filter(function(m){return inArea(m,x.id);}).length+' Muskeln')+'</small>';
       b.onclick=function(){st.area=x.id;renderSetup();};
       a.appendChild(b);
     });
     var c=$('cats');c.innerHTML='';
-    CATS.forEach(function(x){
+    var cs=nv?NCATS:(st.mode==='img'?ICATS:(J?JCATS:CATS)),sc=nv?st.ncats:(st.mode==='img'?st.icats:(J?st.jcats:st.cats));
+    cs.forEach(function(x){
       var b=document.createElement('button');b.type='button';b.className='chip';b.id='cat-'+x.id;
-      b.setAttribute('aria-pressed',!!st.cats[x.id]);b.textContent=x.label;
-      b.onclick=function(){st.cats[x.id]=st.cats[x.id]?0:1;renderSetup();};
+      b.setAttribute('aria-pressed',!!sc[x.id]);b.textContent=x.label;
+      b.onclick=function(){sc[x.id]=sc[x.id]?0:1;renderSetup();};
       c.appendChild(b);
     });
-    var gr=$('groups');gr.innerHTML='';
-    GROUPS.forEach(function(g,gi){
-      var n=M.filter(function(m){return inArea(m,st.area)&&m.gr.indexOf(g.label)>-1;}).length;
+    var gr=$('groups'),lastAr='';gr.innerHTML='';
+    if(J){
+      JGS.forEach(function(g){
+        var n=jEntries(g.id,st.area).length;
+        if(!n)return;
+        if(st.area==='all'&&lastAr&&g.a!==lastAr){var br=document.createElement('span');br.className='brk';gr.appendChild(br);}
+        lastAr=g.a;
+        var b=document.createElement('button');b.type='button';b.className='chip';b.id='grp-'+g.id;
+        b.setAttribute('aria-pressed',!!st.jgroups[g.id]);
+        b.innerHTML=esc(jgl(g))+'<small>'+n+'</small>';
+        b.onclick=function(){st.jgroups[g.id]=st.jgroups[g.id]?0:1;renderSetup();};
+        gr.appendChild(b);
+      });
+    }else GROUPS.forEach(function(g,gi){
+      var n=M.filter(function(m){return inArea(m,st.area)&&inG(m,g);}).length;
       if(!n)return;
+      var ar=gl(g,true).split(' · ')[0];
+      if(st.area==='all'&&lastAr&&ar!==lastAr){var br=document.createElement('span');br.className='brk';gr.appendChild(br);}
+      lastAr=ar;
       var b=document.createElement('button');b.type='button';b.className='chip';b.id='grp-'+gi;
       b.setAttribute('aria-pressed',!!st.groups[g.label]);
-      b.innerHTML=esc(g.label)+'<small>'+n+'</small>';
+      b.innerHTML=esc(gl(g))+'<small>'+n+'</small>';
       b.onclick=function(){st.groups[g.label]=st.groups[g.label]?0:1;renderSetup();};
       gr.appendChild(b);
     });
@@ -391,12 +692,30 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   }
   function renderList(){
     var box=$('mgroups');box.innerHTML='';
+    if(st.mode==='joint'){
+      var jsel=activeJSel();
+      JGS.forEach(function(g,gi){
+        if(jsel.length&&jsel.indexOf(g.id)<0)return;
+        var ns=jEntries(g.id,st.area);
+        if(!ns.length)return;
+        var h=document.createElement('div');h.className='gh';h.textContent=jgl(g);box.appendChild(h);
+        var l=document.createElement('div');l.className='mlist';
+        ns.forEach(function(nm,i){
+          var lab=document.createElement('label');
+          var cb=document.createElement('input');cb.type='checkbox';cb.id='m-'+gi+'-'+i;cb.checked=!st.off[nm];
+          cb.onchange=function(){st.off[nm]=!cb.checked;var id=cb.id;renderList();updateCount();var e=$(id);if(e)e.focus();};
+          lab.appendChild(cb);lab.appendChild(document.createTextNode(nm));l.appendChild(lab);
+        });
+        box.appendChild(l);
+      });
+      return;
+    }
     var sel=selGroups();
     GROUPS.forEach(function(g,gi){
       if(sel.length&&!st.groups[g.label])return;
-      var ms=M.filter(function(m){return inArea(m,st.area)&&m.gr.indexOf(g.label)>-1;});
+      var ms=M.filter(function(m){return inArea(m,st.area)&&inG(m,g);});
       if(!ms.length)return;
-      var h=document.createElement('div');h.className='gh';h.textContent=g.label;box.appendChild(h);
+      var h=document.createElement('div');h.className='gh';h.textContent=gl(g);box.appendChild(h);
       var l=document.createElement('div');l.className='mlist';
       ms.forEach(function(m,i){
         var lab=document.createElement('label');
@@ -412,8 +731,8 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
     });
   }
   function updateCount(){
-    var n=activeMuscles().length*activeCats().length;
-    $('count').textContent = n+' Fragen ('+activeMuscles().length+' Muskeln, '+activeCats().length+' Fragetypen)';
+    var u=units().length,k=curCats().length,n=countQ();
+    $('count').textContent = n+' Fragen ('+(st.mode==='joint'?'':u+(st.mode==='nerve'?' Nerven, ':(st.mode==='img'?' Bilder, ':' Muskeln, ')))+k+' Fragetypen)';
     $('go').disabled = n===0;
     save();
   }
@@ -429,7 +748,9 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
     $('pos').textContent='Frage '+(st.idx+1)+' von '+st.qs.length;
     $('sc').textContent=st.score+' richtig';
     $('prog').style.width=(st.idx/st.qs.length*100)+'%';
-    $('tags').innerHTML='<span class="tag cat">'+esc(q.cat.label)+'</span><span class="tag">'+esc(q.m.n)+'</span>';
+    $('tags').innerHTML='<span class="tag cat">'+esc(q.cat.label)+'</span>'+(q.cat.hideName?'':'<span class="tag">'+esc(q.m.n)+'</span>');
+    var qi=$('qimg');
+    if(q.img){qi.innerHTML='<img src="'+isrc(q.img)+'" alt="'+(q.cat.nerve?'Abbildung eines Nervs':'Abbildung eines Muskels')+'" data-zoom="1">'+(q.cat.nerve&&st.idx===0?'<p class="imgnote">Hinweis: Zu bewerten sind in allen Nervenfragen die <b>grün markierten</b> Äste bzw. Nerven.</p>':'');qi.hidden=false;}else{qi.innerHTML='';qi.hidden=true;}
     $('prompt').textContent=q.prompt;
     var o=$('opts');o.innerHTML='';
     q.opts.forEach(function(t,i){
@@ -453,9 +774,17 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       else b.classList.add('dim');
     });
     var m=q.m,rows=[['Ursprung','o'],['Ansatz','a'],['Funktion','f'],['Innervation','i']];
-    var sheet='<dl class="sheet">'+rows.map(function(r){
-      return '<dt>'+r[0]+'</dt><dd'+(r[1]===q.cat.id?' class="hl"':'')+'>'+esc(m[r[1]][0])+'</dd>';
-    }).join('')+'<dt>Gruppen</dt><dd>'+esc(m.gr.join(', '))+'</dd></dl>';
+    var sheet;
+    if(q.cat.joint){
+      sheet=jSheet(m);
+    }else if(q.cat.nerve){
+      var hl=function(k){return q.cat.row===k?' class="hl"':'';};
+      sheet='<dl class="sheet"><dt>Ursprung</dt><dd'+hl('o')+'>'+esc(m.o[0])+'</dd>'+(m.seg?'<dt>Segmente</dt><dd>'+esc(m.seg)+'</dd>':'')+
+        '<dt>Muskeln</dt><dd'+hl('mu')+'>'+esc(m.mu[0])+'</dd>'+(m.sens?'<dt>Sensibel</dt><dd>'+esc(m.sens)+'</dd>':'')+
+        '<dt>Verlauf</dt><dd>'+esc(m.v)+'</dd></dl>';
+    }else sheet='<dl class="sheet">'+rows.filter(function(r){return m[r[1]];}).map(function(r){
+      return '<dt>'+r[0]+'</dt><dd'+(r[1]===(q.cat.row!==undefined?q.cat.row:q.cat.id)?' class="hl"':'')+'>'+esc(m[r[1]][0])+'</dd>';
+    }).join('')+'<dt>Gruppen</dt><dd>'+esc(m.gr.join(', '))+'</dd>'+(m.ext?'<dt>Hinweis</dt><dd>'+esc(m.ext)+'</dd>':'')+'</dl>'+(q.img?'':imgHtml(m,'mimg'));
     $('fb').innerHTML=(ok?'<strong class="ok">Richtig.</strong>':'<strong class="no">Nicht ganz.</strong>')+' Steckbrief '+esc(m.n)+sheet;
     $('fb').hidden=false;$('next').hidden=false;$('next').focus();
     $('sc').textContent=st.score+' richtig';
@@ -472,7 +801,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
     var n=st.answers.length,pct=n?Math.round(st.score/n*100):0;
     $('final').textContent=st.score+' von '+n+' richtig ('+pct+' %)';
     var by=$('bycat');by.innerHTML='';
-    CATS.forEach(function(c){
+    CATS.concat(ICATS,NCATS,JCATS).forEach(function(c){
       var a=st.answers.filter(function(x){return x.q.cat.id===c.id;});
       if(!a.length)return;
       var r=a.filter(function(x){return x.ok;}).length;
@@ -481,8 +810,12 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       by.appendChild(d);
     });
     var bg=$('bygroup');bg.innerHTML='';
-    GROUPS.forEach(function(g){
-      var a=st.answers.filter(function(x){return x.q.m.gr.indexOf(g.label)>-1;});
+    $('bygroupLabel').textContent=st.mode==='joint'?'Nach Themenbereich':(st.mode==='nerve'?'Nach Nervengruppe':'Nach Muskelgruppe');
+    var glist=st.mode==='joint'
+      ?JGS.map(function(g){return {label:jgl(g),t:function(m){return m.gr===g.id;}};})
+      :GROUPS.concat(NGROUPS).map(function(g){return {label:st.mode==='nerve'?g.label:gl(g),t:function(m){return st.mode==='nerve'?m.gr.indexOf(g.label)>-1:inG(m,g);}};});
+    glist.forEach(function(g){
+      var a=st.answers.filter(function(x){return g.t(x.q.m);});
       if(!a.length)return;
       var r=a.filter(function(x){return x.ok;}).length;
       var d=document.createElement('div');
@@ -505,13 +838,19 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   }
 
   $('go').onclick=function(){
-    var qs=build();
-    qs = $('order').value==='mix' ? shuffle(qs) : qs;
-    if($('order').value==='muscle'||$('order').value==='group'){
-      // Muskeln mischen (bei Gruppenreihenfolge anschließend nach Gruppe sortieren), Fragen je Muskel in fester Reihenfolge
-      var ms=shuffle(activeMuscles());qs=[];
-      if($('order').value==='group'){ms=ms.map(function(m,i){return {m:m,r:groupRank(m),i:i};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).map(function(x){return x.m;});}
-      ms.forEach(function(m){activeCats().forEach(function(c){qs.push(makeQ(m,c));});});
+    var ord=$('order').value,us=units(),cs=curCats(),qs=[];
+    if(ord==='mix'){
+      us.forEach(function(u){cs.forEach(function(c){if(hasCat(u,c))qs.push(makeQ(u,c));});});
+      qs=shuffle(qs);
+    }else{
+      // Einheiten mischen (bei Gruppenreihenfolge anschließend nach Gruppe sortieren), Fragen je Einheit in fester Reihenfolge
+      us=shuffle(us);
+      if(st.mode==='joint'){
+        var nm=shuffle(us.map(function(u){return u.n;}).filter(function(v,i,ar){return ar.indexOf(v)===i;})),ni={};
+        nm.forEach(function(v,i){ni[v]=i;});
+        us=us.map(function(u,i){return {u:u,r:ord==='group'?groupRank(u):0,e:ni[u.n],i:i};}).sort(function(a,b){return a.r-b.r||a.e-b.e||a.i-b.i;}).map(function(x){return x.u;});
+      }else if(ord==='group'){us=us.map(function(m,i){return {m:m,r:groupRank(m),i:i};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).map(function(x){return x.m;});}
+      us.forEach(function(u){cs.forEach(function(c){if(hasCat(u,c))qs.push(makeQ(u,c));});});
     }
     start(qs);
   };
@@ -530,31 +869,80 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   var inSheets=false, lastView='setup', csSel={};
   try{var cs0=JSON.parse(localStorage.getItem('muskelquiz-csgroups')||'[]');if(Array.isArray(cs0))cs0.forEach(function(k){csSel[k]=1;});}catch(e){}
   function csList(){return Object.keys(csSel).filter(function(k){return csSel[k];});}
+  var csMode='m', csNSel={}, csJSel={};
+  try{
+    var cm0=localStorage.getItem('muskelquiz-csmode');if(cm0==='n'||cm0==='j')csMode=cm0;
+    var cn0=JSON.parse(localStorage.getItem('muskelquiz-csngroups')||'[]');if(Array.isArray(cn0))cn0.forEach(function(k){csNSel[k]=1;});
+    var cj0=JSON.parse(localStorage.getItem('muskelquiz-csjgroups')||'[]');if(Array.isArray(cj0))cj0.forEach(function(k){csJSel[k]=1;});
+  }catch(e){}
   function renderSheets(){
+    var nerve=csMode==='n',joint=csMode==='j';
+    var sel=nerve?csNSel:(joint?csJSel:csSel),key=nerve?'muskelquiz-csngroups':(joint?'muskelquiz-csjgroups':'muskelquiz-csgroups');
+    function list(){return Object.keys(sel).filter(function(k){return sel[k];});}
+    var md=$('csMode');md.innerHTML='';
+    [{id:'m',label:'Muskeln'},{id:'n',label:'Nerven'},{id:'j',label:'Knochen & Gelenke'}].forEach(function(x){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',csMode===x.id);b.textContent=x.label;
+      b.onclick=function(){csMode=x.id;try{localStorage.setItem('muskelquiz-csmode',csMode);}catch(e){}renderSheets();};
+      md.appendChild(b);
+    });
+    $('csLabel').innerHTML=(nerve?'Nervengruppen':(joint?'Themenbereiche':'Muskelgruppen'))+' <span style="font-weight:400;text-transform:none;letter-spacing:0">(mehrere möglich)</span>';
+    var gs=nerve?NGROUPS:(joint?JGS:GROUPS);
+    function gkey(g){return joint?g.id:g.label;}
+    function gname(g){return nerve?g.label:(joint?jgl(g,true):gl(g,true));}
+    function garea(g){return joint?g.a:gl(g,true).split(' · ')[0];}
     var chips=$('csChips');chips.innerHTML='';
-    var none=!csList().length;
-    [{label:''}].concat(GROUPS).forEach(function(g){
+    var lastAr2='';
+    [{label:''}].concat(gs).forEach(function(g){
+      var all=!g.label;
+      if(!all&&!nerve){var ar=garea(g);if(lastAr2&&ar!==lastAr2){var br=document.createElement('span');br.className='brk';chips.appendChild(br);}lastAr2=ar;}
+      else if(all){lastAr2='';}
       var b=document.createElement('button');b.type='button';b.className='chip';
-      b.textContent=g.label||'Alle';
-      b.setAttribute('aria-pressed',g.label?!!csSel[g.label]:none);
+      b.textContent=all?'Alle':gname(g);
+      b.setAttribute('aria-pressed',all?!list().length:!!sel[gkey(g)]);
       b.onclick=function(){
-        if(g.label){csSel[g.label]=csSel[g.label]?0:1;}else{csSel={};}
-        try{localStorage.setItem('muskelquiz-csgroups',JSON.stringify(csList()));}catch(e){}
+        if(!all){sel[gkey(g)]=sel[gkey(g)]?0:1;}else{Object.keys(sel).forEach(function(k){sel[k]=0;});}
+        try{localStorage.setItem(key,JSON.stringify(list()));}catch(e){}
         renderSheets();
       };
       chips.appendChild(b);
     });
-    var body=$('csBody'),html='';
-    GROUPS.forEach(function(g){
-      if(csList().length&&!csSel[g.label])return;
+    var body=$('csBody'),html=nerve?'<p class="imgnote" style="text-align:left;margin:0 0 4px;max-width:none">Hinweis: Zu bewerten sind jeweils die <b>grün markierten</b> Äste bzw. Nerven in den Abbildungen.</p>':'';
+    gs.forEach(function(g){
+      if(list().length&&!sel[gkey(g)])return;
+      if(joint){
+        var names=jEntries(g.id,'all');
+        if(!names.length)return;
+        html+='<h2 class="cs-gh">'+esc(jgl(g,true))+'<small>'+names.length+' Einträge</small></h2>';
+        names.forEach(function(nm){
+          var rows=JT.filter(function(x){return x.n===nm&&x.gr===g.id;});
+          html+='<div class="cs-card"><h3>'+esc(nm)+'<span class="tg">'+JAREA[rows[0].g]+'</span></h3><dl class="sheet">'+
+            rows.map(function(x){return '<dt>'+esc(x.l)+'</dt><dd>'+esc(x.a)+'</dd>';}).join('')+
+            rows.filter(function(x){return x.z;}).map(function(x){return '<dt>Hinweis</dt><dd>'+esc(x.z)+'</dd>';}).join('')+'</dl></div>';
+        });
+        return;
+      }
+      if(nerve){
+        var ns=NV.filter(function(m){return m.gr.indexOf(g.label)>-1;});
+        if(!ns.length)return;
+        html+='<h2 class="cs-gh">'+esc(g.label)+'<small>'+ns.length+' Nerven</small></h2>';
+        ns.forEach(function(m){
+          html+='<div class="cs-card"><h3>'+esc(m.n)+'</h3><dl class="sheet">'+
+            '<dt>Ursprung</dt><dd>'+esc(m.o[0])+(m.seg?' · Segmente '+esc(m.seg):'')+'</dd>'+
+            '<dt>Muskeln</dt><dd>'+esc(m.mu[0])+'</dd>'+
+            (m.sens?'<dt>Sensibel</dt><dd>'+esc(m.sens)+'</dd>':'')+
+            '<dt>Verlauf</dt><dd>'+esc(m.v)+'</dd></dl>'+
+            imgHtml(m,'mimg')+'</div>';
+        });
+        return;
+      }
       var ms=M.filter(function(m){return m.gr.indexOf(g.label)>-1;});
       if(!ms.length)return;
-      html+='<h2 class="cs-gh">'+esc(g.label)+'<small>'+ms.length+' Muskeln</small></h2>';
+      html+='<h2 class="cs-gh">'+esc(gl(g,true))+'<small>'+ms.length+' Muskeln</small></h2>';
       ms.forEach(function(m){
-        var bereich=m.g==='k'?'Knie':(m.g==='h'?'Hüfte':'Knie und Hüfte');
+        var bereich={k:'Knie',h:'Hüfte',kh:'Knie und Hüfte',f:'Fuß',kf:'Knie und Fuß'}[m.g]||'';
         html+='<div class="cs-card"><h3>'+esc(m.n)+'<span class="tg">'+bereich+'</span></h3><dl class="sheet">'+
-          '<dt>Ursprung</dt><dd>'+esc(m.o[0])+'</dd><dt>Ansatz</dt><dd>'+esc(m.a[0])+'</dd>'+
-          '<dt>Funktion</dt><dd>'+esc(m.f[0])+'</dd><dt>Innervation</dt><dd>'+esc(m.i[0])+'</dd></dl></div>';
+          (m.o?'<dt>Ursprung</dt><dd>'+esc(m.o[0])+'</dd><dt>Ansatz</dt><dd>'+esc(m.a[0])+'</dd>':'<dt>Ursprung, Ansatz</dt><dd>im Skript nicht angegeben</dd>')+
+          '<dt>Funktion</dt><dd>'+esc(m.f[0])+'</dd><dt>Innervation</dt><dd>'+esc(m.i[0])+'</dd>'+(m.ext?'<dt>Hinweis</dt><dd>'+esc(m.ext)+'</dd>':'')+'</dl>'+imgHtml(m,'mimg')+'</div>';
       });
     });
     body.innerHTML=html;
@@ -581,8 +969,8 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
   function save(){
     if(restoring)return;
     try{
-      var d={v:1,area:st.area,cats:st.cats,off:st.off,groups:st.groups,order:$('order').value,view:view(),idx:st.idx,
-        qs:st.qs.map(function(q){return {n:q.m.n,c:q.cat.id,o:q.opts};}),
+      var d={v:1,mode:st.mode,icats:st.icats,ncats:st.ncats,jcats:st.jcats,jgroups:st.jgroups,area:st.area,cats:st.cats,off:st.off,groups:st.groups,order:$('order').value,view:view(),idx:st.idx,
+        qs:st.qs.map(function(q){return {n:q.m.n,c:q.cat.id,o:q.opts,im:q.img||null,j:q.cat.joint?JT.indexOf(q.m):undefined};}),
         ans:st.answers.map(function(a){return a.q.opts.indexOf(a.chosen);})};
       localStorage.setItem(KEY,JSON.stringify(d));
     }catch(e){}
@@ -592,13 +980,23 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
     try{
       var d=JSON.parse(localStorage.getItem(KEY));
       if(!d||d.v!==1)return;
-      st.area=d.area;st.cats=d.cats;st.off=d.off||{};st.groups=d.groups||{};
+      st.mode=d.mode==='img'||d.mode==='nerve'||d.mode==='joint'?d.mode:'text';if(d.icats)st.icats=d.icats;if(d.ncats)st.ncats=d.ncats;if(d.jcats)st.jcats=d.jcats;st.jgroups=d.jgroups||{};st.area=(d.area==='kh'||!d.area)?'all':d.area;st.cats=d.cats;st.off=d.off||{};st.groups=d.groups||{};
       $('order').value=d.order||'mix';
       if(d.view==='setup')return;
       var qs=d.qs.map(function(x){
-        var m=M.filter(function(y){return y.n===x.n;})[0],cat=CATS.filter(function(c){return c.id===x.c;})[0];
-        if(!m||!cat||x.o.indexOf(m[cat.id][0])<0)throw new Error('bad');
-        return {m:m,cat:cat,prompt:cat.q(m.n),opts:x.o,correct:m[cat.id][0]};
+        var cat=CATS.concat(ICATS,NCATS,JCATS).filter(function(c){return c.id===x.c;})[0];
+        if(!cat)throw new Error('bad');
+        if(cat.joint){
+          var ju=JT[x.j];
+          if(!ju||ju.n!==x.n||ju.c!==cat.id||x.o.indexOf(ju.a)<0)throw new Error('bad');
+          return {m:ju,cat:cat,prompt:ju.p,opts:x.o,correct:ju.a};
+        }
+        var m=(cat.nerve?NV:(cat.img?ENT:M)).filter(function(y){return y.n===x.n;})[0];
+        if(!m)throw new Error('bad');
+        var sp=cat.img||cat.nerve;
+        var correct=cat.nerve?(cat.id==='nn'?m.n:m[cat.row][0]):(cat.img?(cat.id==='in'?m.n:m[cat.row][0]):m[cat.id][0]);
+        if(x.o.indexOf(correct)<0||(sp&&m.imgs.indexOf(x.im)<0))throw new Error('bad');
+        return {m:m,cat:cat,prompt:sp?cat.q(m):cat.q(m.n),opts:x.o,correct:correct,img:sp?x.im:undefined};
       });
       if(!qs.length)return;
       st.qs=qs;st.score=0;st.answers=[];
@@ -630,13 +1028,21 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
 })();
 </script>
 
-<div id="upd" hidden role="status" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:696px;margin:0 auto;background:var(--green);color:var(--green-ink);border-radius:6px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:50">
+<div id="upd" hidden role="status" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:696px;margin:0 auto;background:var(--brand);color:var(--brand-ink);border-radius:6px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:50">
   <span>Neue Version verfügbar.</span>
-  <span style="display:flex;gap:8px"><button type="button" id="updNow" style="font:inherit;font-weight:700;padding:7px 14px;border-radius:4px;border:0;background:#fff;color:#0f6b5c;cursor:pointer">Jetzt laden</button><button type="button" id="updLater" aria-label="Schließen" style="font:inherit;padding:7px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.6);background:transparent;color:inherit;cursor:pointer">Später</button></span>
+  <span style="display:flex;gap:8px"><button type="button" id="updNow" style="font:inherit;font-weight:700;padding:7px 14px;border-radius:4px;border:0;background:#fff;color:#14649a;cursor:pointer">Jetzt laden</button><button type="button" id="updLater" aria-label="Schließen" style="font:inherit;padding:7px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.6);background:transparent;color:inherit;cursor:pointer">Später</button></span>
 </div>
+<div id="zoom" hidden role="dialog" aria-label="Abbildung vergrößert"><img alt=""></div>
 <button type="button" id="top" hidden aria-label="Nach oben">&#8593;</button>
 <script>
 (function(){
+  var z=document.getElementById("zoom");
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(t&&t.getAttribute&&t.getAttribute("data-zoom")){z.firstChild.src=t.src;z.hidden=false;}
+    else if(z&&!z.hidden){z.hidden=true;}
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")z.hidden=true;});
   var b=document.getElementById("top");
   function upd(){b.hidden=window.scrollY<400;}
   window.addEventListener("scroll",upd,{passive:true});

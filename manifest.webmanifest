@@ -1,12 +1,12 @@
 {
- "name": "Muskel-Quiz Hüfte und Knie",
- "short_name": "Muskel-Quiz",
+ "name": "Anatomie-Quiz Hüfte, Knie und Fuß",
+ "short_name": "Anatomie-Quiz",
  "lang": "de",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f3f7f6",
- "theme_color": "#0f6b5c",
+ "background_color": "#f1f6fb",
+ "theme_color": "#1B7FBF",
  "icons": [
   {
    "src": "icon-192.png",
