@@ -144,6 +144,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       <button class="btn" id="go">Quiz starten</button>
       <span class="count" id="count"></span>
     </div>
+    <p class="count" id="ver" style="margin-top:14px">Version 3</p>
   </section>
 
   <section id="play" hidden>
@@ -546,6 +547,8 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:
       $('play').hidden=true;$('end').hidden=true;$('setup').hidden=false;
     }finally{restoring=false;}
   }
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save();});
+  window.addEventListener('pagehide',save);
   restore();
   renderSetup();
   save();
